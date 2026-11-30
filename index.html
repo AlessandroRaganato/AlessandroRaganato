@@ -29,251 +29,348 @@
 <meta name="twitter:title" content="Alessandro Raganato | Climate Physics, Georgia Tech">
 <meta name="twitter:description" content="Ph.D. candidate in climate physics at Georgia Tech. Ocean and atmospheric dynamics, the AMOC, and data-driven evaluation of climate models.">
 <meta name="twitter:image" content="https://alessandroraganato.com/portrait.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23003057'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23B3A369' text-anchor='middle'%3EAR%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%230E0C1C'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23FDE725' text-anchor='middle'%3EAR%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="portrait.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Martian+Mono:wght@400;500;600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#003057; --navy-deep:#00223E; --gold:#B3A369; --gold-ink:#857437;
-  --paper:#FFFFFF; --stone:#F5F4EF; --ink:#1E2328; --muted:#5B636B; --rule:#DAD8CF;
-  --link:#003057; --on-navy:#FFFFFF; --on-navy-muted:#C9D3DD;
-  --serif:"EB Garamond","Garamond","Adobe Garamond Pro",Georgia,"Times New Roman",serif;
-  --sans:"Libre Franklin","Franklin Gothic Book","Helvetica Neue",Arial,sans-serif;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#0E0C1C; --surf:#17142B; --rule:#2C2848; --txt:#EEEAF8; --mut:#A9A3C7;
+  --y:#FDE725; --teal:#21A685; --green:#5EC962; --blue:#3B528B; --link:#8FE3C0;
+  --serif:"Instrument Serif",Georgia,serif;
+  --mono:"Martian Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
+  color-scheme:dark;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --paper:#10161C; --stone:#171F27; --ink:#E6E8EA; --muted:#A3ACB4; --rule:#2B343D;
-    --link:#C9B87E; --gold-ink:#C9B87E; --navy:#0A2A47; --navy-deep:#061C31;
-  }
-}
-:root[data-theme="dark"]{
-  --paper:#10161C; --stone:#171F27; --ink:#E6E8EA; --muted:#A3ACB4; --rule:#2B343D;
-  --link:#C9B87E; --gold-ink:#C9B87E; --navy:#0A2A47; --navy-deep:#061C31;
-}
-*,*::before,*::after{box-sizing:inherit}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:1.2rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:var(--sans);font-size:1.1rem;line-height:1.6;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
-a{color:var(--link);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:1px;text-underline-offset:.2em}
-a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.skip{position:absolute;left:-999px;top:0;background:var(--gold);color:#000;padding:8px 14px;font-family:var(--sans);font-size:.9rem;z-index:10}
+a{color:var(--link);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--y)}
+:focus-visible{outline:2px solid var(--y);outline-offset:3px}
+main:focus{outline:none}
+.skip{position:absolute;left:-999px;top:0;background:var(--y);color:#000;padding:8px 14px;font-family:var(--mono);font-size:.8rem;z-index:20}
 .skip:focus{left:12px;top:12px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+.mono{font-family:var(--mono)}
 
-.container{max-width:1080px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+/* header */
+.top{border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:10;background:rgba(14,12,28,.92);backdrop-filter:blur(8px)}
+.top .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 32px;padding-top:8px;padding-bottom:8px}
+.brand{display:inline-flex;align-items:baseline;gap:14px;min-height:44px;padding-top:8px;text-decoration:none;color:var(--txt)}
+.brand b{font-family:var(--serif);font-weight:400;font-size:1.9rem;line-height:1}
+.brand span{font-family:var(--mono);font-size:.68rem;color:var(--mut)}
+.top nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 24px}
+.top nav a{display:inline-flex;align-items:center;min-height:44px;font-family:var(--mono);font-size:.78rem;color:var(--txt);text-decoration:none;border-bottom:2px solid transparent}
+.top nav a:hover{color:var(--y)}
+.top nav a[aria-current="page"]{color:var(--y);border-bottom-color:var(--y)}
 
-/* ——— masthead ——— */
-.masthead{background:var(--navy);color:var(--on-navy);position:relative;overflow:hidden}
-.masthead .rule{height:4px;background:var(--gold)}
-.masthead svg{position:absolute;right:-80px;top:-30px;width:640px;height:auto;opacity:.18;pointer-events:none}
-.masthead svg path{fill:none;stroke:var(--gold);stroke-width:1;vector-effect:non-scaling-stroke}
-.mast-inner{position:relative;padding-top:40px;padding-bottom:30px}
-.affil{font-family:var(--sans);font-size:.8rem;letter-spacing:.04em;color:var(--on-navy-muted);margin:0 0 10px}
-.masthead h1{font-weight:400;font-size:clamp(2.3rem,5vw,3.4rem);line-height:1.05;margin:0;letter-spacing:.005em}
-.masthead .title{font-style:italic;font-size:1.25rem;color:var(--on-navy-muted);margin:8px 0 0}
-
-nav.primary{background:var(--navy-deep);border-top:1px solid rgba(255,255,255,.08);position:sticky;top:0;z-index:5;padding-top:env(safe-area-inset-top,0px)}
-nav.primary ul{list-style:none;margin:0;padding:0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-nav.primary ul::-webkit-scrollbar{display:none}
-nav.primary a{display:block;padding:14px 16px 12px;font-family:var(--sans);font-size:.86rem;font-weight:500;color:var(--on-navy-muted);text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent}
-nav.primary li:first-child a{padding-left:0}
-nav.primary a:hover{color:#fff}
-nav.primary a[aria-current="page"]{color:#fff;border-bottom-color:var(--gold)}
-
-/* ——— pages ——— */
-main.container{padding-top:56px;padding-bottom:80px}
+/* pages */
+main{padding-bottom:40px}
 .page{display:none}
 .page.active{display:block}
-.page-head{padding-bottom:4px;margin-bottom:28px}
-.page-head h2{font-weight:400;font-size:2.3rem;line-height:1.15;margin:0}
-.page-head p{margin:8px 0 0;color:var(--muted);font-style:italic}
-h3{font-weight:600;font-size:1.3rem;line-height:1.3;margin:0 0 6px}
-h4{font-family:var(--sans);font-weight:600;font-size:.82rem;letter-spacing:.03em;color:var(--gold-ink);margin:0 0 14px}
-p{margin:0 0 1em;max-width:68ch}
+.kicker{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--y);margin:0}
+h1.display{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(3.2rem,7vw,6.4rem);line-height:.92;letter-spacing:-.01em}
+h1.display i,h1.display em{color:var(--y)}
+.lead{font-size:1.3rem;line-height:1.55;max-width:38ch;margin:0}
+.note{font-family:var(--mono);font-size:.72rem;line-height:1.7;color:var(--mut);margin:0}
+.h2{margin:0 0 14px;font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--y)}
+.hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding:56px 0 48px}
+.hero>.text{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.tile{padding:32px;border:1px solid var(--rule)}
+.t1{background:#1A1636}
+.t2{background:#132536}
+.t3{background:#11302C}
+.t4{background:#1B2E1C}
+.news{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.news time{display:block;font-family:var(--mono);font-size:.72rem;color:var(--mut)}
 
-/* home */
-.home-grid{display:grid;grid-template-columns:270px minmax(0,1fr);gap:56px;align-items:start}
-.portrait{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--rule);padding:6px;background:var(--paper)}
-.card{margin-top:20px;font-family:var(--sans);font-size:.88rem;line-height:1.55;color:var(--muted)}
-.card strong{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
-.card a{color:var(--ink)}
-.card p{margin:0 0 12px}
-.bio p:first-child{font-size:1.38rem;line-height:1.5}
-.block{margin-top:44px}
-.news{list-style:none;padding:0;margin:0}
-.news li{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:18px;padding:12px 0;border-top:1px solid var(--rule)}
-.news li:last-child{border-bottom:1px solid var(--rule)}
-.news time{font-family:var(--sans);font-size:.84rem;color:var(--muted);padding-top:4px;font-variant-numeric:tabular-nums}
+/* plots with markers */
+.plot{position:relative}
+.plot svg,.plot>img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.plot svg path{fill:none}
+.pt{position:absolute;transform:translate(-8px,-8px);display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;color:var(--txt);z-index:3}
+.pt .dot{width:16px;height:16px;border-radius:50%;background:var(--y);box-shadow:0 0 0 6px rgba(253,231,37,.18);flex-shrink:0}
+.pt.sq .dot{border-radius:2px}
+.pt.flip{flex-direction:row-reverse;transform:translate(calc(-100% + 8px),-8px)}
+.pt .lab{background:rgba(14,12,28,.88);border:1px solid var(--rule);padding:5px 9px;font-family:var(--mono);font-size:.74rem;font-weight:600;white-space:nowrap}
+.pt .sub{font-weight:400;color:var(--mut)}
+.pt:hover .lab{border-color:var(--y);color:var(--y)}
+.fp{position:absolute;transform:translate(-50%,-50%);width:22px;height:22px;border:1.5px solid var(--txt);border-radius:50%;pointer-events:none}
+.fpl{position:absolute;transform:translate(-50%,16px);font-family:var(--mono);font-size:.66rem;color:var(--mut);pointer-events:none}
+.photo{position:absolute;width:clamp(84px,12vw,132px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;border:3px solid var(--y);box-shadow:0 0 0 8px rgba(253,231,37,.15);pointer-events:none;z-index:2;will-change:left,top}
+.photo img{width:100%;height:100%;object-fit:cover}
 
 /* research */
-.projects{display:grid;gap:0}
-.project{display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px;padding:30px 0;border-top:1px solid var(--rule)}
-.project:last-child{border-bottom:1px solid var(--rule)}
-.project .side{font-family:var(--sans);font-size:.84rem;color:var(--muted);line-height:1.55}
-.project .side strong{display:block;color:var(--ink);font-weight:600}
-.project .status{display:inline-block;margin-top:8px;color:var(--gold-ink);font-weight:500}
-.project h3 a{color:inherit;text-decoration:none}
-.project h3 a:hover{text-decoration:underline;text-decoration-color:var(--gold)}
-.more{font-family:var(--sans);font-size:.86rem;font-weight:500}
-
-/* research detail pages */
-.back{display:inline-block;font-family:var(--sans);font-size:.86rem;margin-bottom:22px}
-.detail{max-width:46rem}
-.detail h3{font-size:1.35rem;margin:40px 0 10px}
-.detail .ref{font-family:var(--sans);font-size:.88rem;color:var(--muted);border-left:3px solid var(--gold);padding:4px 0 4px 14px;margin:0 0 28px}
-.detail figure{margin:28px 0;padding:22px;border:1px solid var(--rule);background:var(--stone)}
-.detail figure img{display:block;width:100%;height:auto;background:#fff}
-.detail figcaption{font-family:var(--sans);font-size:.84rem;color:var(--muted);margin-top:14px;line-height:1.5}
-.findings{padding-left:1.2em}
-.findings li{margin-bottom:10px}
+.split{display:flex;flex-wrap:wrap;gap:56px;padding:56px 0 0;align-items:flex-start}
+.split.rev{flex-direction:row-reverse}
+@media (min-width:1000px){.split.rev .plotcol{position:sticky;top:96px}}
+.split>.text{flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:28px}
+.plotcol{flex:0 1 460px;min-width:280px;display:flex;flex-direction:column;gap:10px}
+.card{background:var(--surf);border:1px solid var(--rule);padding:32px;display:flex;flex-direction:column;gap:12px}
+.card .tag{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.card h3{margin:0;font-family:var(--serif);font-weight:400;font-size:2.4rem;line-height:1.05}
+.card h3 a{color:var(--txt);text-decoration:none}
+.card h3 a:hover{color:var(--y)}
+.card p{margin:0}
+.card .more{font-family:var(--mono);font-size:.76rem;min-height:44px;display:inline-flex;align-items:center}
+.axis{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.64rem;color:var(--mut)}
 
 /* publications */
-.pubs{list-style:none;padding:0;margin:0;counter-reset:pub 4}
-.pubs li{counter-increment:pub -1;display:grid;grid-template-columns:2.4rem minmax(0,1fr);gap:14px;padding:20px 0;border-top:1px solid var(--rule)}
-.pubs li:last-child{border-bottom:1px solid var(--rule)}
-.pubs li::before{content:"[" counter(pub) "]";font-family:var(--sans);font-size:.84rem;color:var(--muted);padding-top:5px}
-.pubs .t{font-weight:500;display:block;line-height:1.35}
-.pubs .a{display:block;color:var(--muted);font-size:1.08rem;margin-top:4px}
-.pubs .a b{color:var(--ink);font-weight:600}
-.pubs .v{display:block;font-size:1.08rem}
-.pubs.plain li{grid-template-columns:minmax(0,1fr)}
-.pubs.plain li::before{content:none}
-.pub-group{font-size:1.2rem;font-weight:500;font-style:italic;margin:44px 0 6px}
-.page-head + .pub-group{margin-top:0}
-.pubs .links{display:flex;gap:14px;margin-top:8px;font-family:var(--sans);font-size:.82rem}
-.note{font-family:var(--sans);font-size:.86rem;color:var(--muted);margin-top:22px}
-
-/* cv */
-.cv-top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px}
-.btn{display:inline-block;font-family:var(--sans);font-size:.86rem;font-weight:500;background:var(--navy);color:#fff;text-decoration:none;padding:10px 18px;border:1px solid var(--navy)}
-.btn:hover{background:var(--navy-deep)}
-.cv-frame{border:1px solid var(--rule);background:var(--stone)}
-.cv-frame object{display:block;width:100%;height:85vh;min-height:520px;border:0}
-.cv-frame .note{padding:20px;margin:0}
+.pubs{list-style:none;margin:0;padding:0}
+.pubs li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:20px;padding:22px 0;border-top:1px solid var(--rule)}
+.pubs .yr{font-family:var(--mono);font-size:.76rem;color:var(--y);padding-top:8px}
+.pubs .t{display:block;font-family:var(--serif);font-size:1.75rem;line-height:1.15}
+.pubs .a{display:block;color:var(--mut);font-size:1rem;margin-top:4px}
+.pubs .a b{color:var(--txt);font-weight:600}
+.pubs .v{display:block;font-size:1rem}
+.talks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:1rem}
 
 /* contact */
-.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:36px}
-.contact-grid p{font-size:1.12rem}
-.contact-grid .label{font-family:var(--sans);font-size:.82rem;font-weight:600;color:var(--gold-ink);margin-bottom:6px}
+.slider{background:var(--surf);border:1px solid var(--rule);padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+.slider label{font-family:var(--mono);font-size:.78rem;font-weight:600}
+.slider input{width:100%;accent-color:var(--y);height:44px}
+.slider .state{font-family:var(--mono);font-size:.78rem}
+.slider .state b{color:var(--y)}
+.slider .hint{color:var(--mut);font-size:1rem}
+.tip{position:relative;aspect-ratio:800/500;background:var(--surf);border:1px solid var(--rule)}
+.tip svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tiplab{position:absolute;transform:translate(-6px,-6px);display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.64rem;color:var(--mut);white-space:nowrap;pointer-events:none}
+.tiplab i{width:12px;height:12px;border-radius:50%;border:2px solid var(--txt)}
+.ball{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--y);box-shadow:0 0 0 9px rgba(253,231,37,.22);pointer-events:none;transition:left .15s,top .15s}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.contact-grid .tile{padding:24px}
+.contact-grid p{margin:0}
 
-footer{background:var(--stone);border-top:1px solid var(--rule);padding:26px 0;font-family:var(--sans);font-size:.8rem;color:var(--muted)}
-footer .container{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
-footer a{color:var(--muted)}
+/* detail pages and simple pages (reused content) */
+.back{display:inline-flex;align-items:center;min-height:44px;font-family:var(--mono);font-size:.76rem;margin:40px 0 8px}
+.page-head{margin:16px 0 28px}
+.page-head h2{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,5vw,3.6rem);line-height:1.05}
+.page-head p{margin:10px 0 0;color:var(--mut);font-family:var(--mono);font-size:.76rem}
+.detail{max-width:none}
+.detail h3{font-family:var(--mono);font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--y);margin:44px 0 12px}
+.detail p{max-width:none}
+.detail figure{max-width:1100px}
+.detail .ref{font-size:.95rem;color:var(--mut);border-left:3px solid var(--y);padding:4px 0 4px 14px;margin:0 0 28px}
+.detail .ref b{color:var(--txt)}
+.detail figure{margin:28px 0;padding:18px;border:1px solid var(--rule);background:var(--surf)}
+.detail figure img{width:100%;height:auto;background:#fff}
+.detail figcaption{font-size:.9rem;color:var(--mut);margin-top:14px;line-height:1.5}
+.findings{padding-left:1.2em}
+.findings li{margin-bottom:10px}
+.note-p{font-family:var(--mono);font-size:.72rem;color:var(--mut)}
+.projects .project{display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px;padding:30px 0;border-top:1px solid var(--rule)}
+.projects .side{font-family:var(--mono);font-size:.74rem;color:var(--mut);min-width:0}
+.projects .side strong{display:block;color:var(--txt)}
+.projects .status{display:block;margin-top:8px;color:var(--y)}
+.projects h3{margin:0 0 8px;font-family:var(--serif);font-weight:400;font-size:1.8rem}
+.cv-top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:44px;font-family:var(--mono);font-size:.78rem;font-weight:600;background:var(--y);color:#0E0C1C;text-decoration:none;padding:0 18px}
+.btn:hover{background:#fff;color:#0E0C1C}
+.cv-pages{display:flex;flex-direction:column;gap:20px}
+.cv-pages canvas{width:100%;height:auto;display:block;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.cv-frame{border:1px solid var(--rule);background:var(--surf)}
+.cv-frame object{display:block;width:100%;height:85vh;min-height:520px;border:0}
+.cv-frame .note{padding:20px}
 
-@media (max-width:820px){
-  body{font-size:1.14rem}
-  .mast-inner{padding-top:30px;padding-bottom:22px}
-  .masthead svg{width:460px;right:-160px}
-  main.container{padding-top:36px}
-  .home-grid{grid-template-columns:1fr;gap:28px}
-  .home-aside{display:grid;grid-template-columns:140px 1fr;gap:18px;align-items:start}
-  .card{margin-top:0}
-  .project{grid-template-columns:1fr;gap:10px}
-  .news li{grid-template-columns:1fr;gap:2px}
-  .cv-frame object{height:75vh}
-  .page-head h2{font-size:1.9rem}
+footer{border-top:1px solid var(--rule);margin-top:72px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:28px;padding-bottom:40px;font-family:var(--mono);font-size:.68rem;color:var(--mut)}
+footer a{color:var(--mut)}
+
+@media (max-width:720px){
+  .brand span{display:none}
+  .pt .sub{display:none}
+  .pt .lab{font-size:.66rem;padding:3px 6px}
+  .projects .project{grid-template-columns:1fr;gap:10px}
+  .pubs li{grid-template-columns:1fr;gap:4px}
 }
-@media print{
-  nav.primary,.masthead svg,.btn,.cv-frame{display:none}
-  .page{display:block!important;page-break-before:always}
-  .page:first-child{page-break-before:auto}
-}
+@media print{.top,.photo,.btn,.cv-frame{display:none}.page{display:block!important}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-
-<header class="masthead">
-  <div class="rule"></div>
-  <svg viewBox="0 0 860 300" aria-hidden="true" focusable="false"><path d="M830.0,150.0 L832.1,168.5 L828.4,186.7 L818.8,204.0 L803.3,220.2 L782.2,234.9 L755.7,247.9 L724.3,258.9 L688.4,267.8 L648.7,274.5 L605.8,278.9 L560.5,281.0 L513.4,281.1 L465.5,279.1 L417.5,275.3 L370.0,270.0 L323.9,263.4 L279.7,255.7 L238.0,247.2 L199.4,238.2 L164.2,229.0 L132.8,219.7 L105.3,210.5 L82.0,201.7 L62.8,193.1 L47.8,185.1 L36.8,177.4 L29.7,170.2 L26.4,163.2 L26.5,156.6 L30.0,150.0 L36.5,143.4 L45.9,136.8 L58.0,129.8 L72.5,122.6 L89.4,114.9 L108.5,106.9 L129.7,98.3 L153.1,89.5 L178.4,80.3 L205.8,71.0 L235.1,61.8 L266.2,52.8 L299.2,44.3 L333.8,36.6 L370.0,30.0 L407.5,24.7 L446.0,20.9 L485.2,18.9 L524.8,19.0 L564.2,21.1 L603.0,25.5 L640.6,32.2 L676.5,41.1 L710.1,52.1 L740.6,65.1 L767.7,79.8 L790.6,96.0 L808.9,113.3 L822.2,131.5 L830.0,150.0Z"/><path d="M766.0,150.0 L767.8,165.6 L764.7,180.8 L756.6,195.4 L743.6,209.0 L725.8,221.4 L703.6,232.3 L677.2,241.5 L647.0,249.0 L613.7,254.6 L577.7,258.2 L539.6,260.1 L500.1,260.1 L459.8,258.4 L419.5,255.3 L379.6,250.8 L340.8,245.2 L303.7,238.8 L268.7,231.6 L236.3,224.1 L206.7,216.3 L180.3,208.5 L157.3,200.8 L137.7,193.4 L121.6,186.2 L109.0,179.4 L99.7,173.0 L93.8,166.9 L91.0,161.1 L91.1,155.5 L94.0,150.0 L99.5,144.5 L107.4,138.9 L117.5,133.1 L129.7,127.0 L143.9,120.6 L159.9,113.8 L177.8,106.6 L197.4,99.2 L218.7,91.5 L241.7,83.7 L266.3,75.9 L292.4,68.4 L320.1,61.2 L349.2,54.8 L379.6,49.2 L411.1,44.7 L443.4,41.6 L476.4,39.9 L509.6,39.9 L542.7,41.8 L575.3,45.4 L606.9,51.0 L637.1,58.5 L665.2,67.7 L690.9,78.6 L713.6,91.0 L732.9,104.6 L748.3,119.2 L759.4,134.4 L766.0,150.0Z"/><path d="M702.0,150.0 L703.5,162.6 L700.9,174.9 L694.4,186.7 L683.9,197.7 L669.5,207.8 L651.5,216.6 L630.1,224.1 L605.7,230.1 L578.7,234.6 L549.5,237.6 L518.7,239.1 L486.7,239.1 L454.2,237.8 L421.5,235.2 L389.2,231.6 L357.8,227.1 L327.8,221.9 L299.5,216.1 L273.2,210.0 L249.3,203.7 L227.9,197.4 L209.2,191.2 L193.4,185.1 L180.3,179.3 L170.1,173.8 L162.6,168.6 L157.8,163.7 L155.5,159.0 L155.7,154.5 L158.0,150.0 L162.4,145.5 L168.8,141.0 L177.0,136.3 L186.9,131.4 L198.4,126.2 L211.4,120.7 L225.8,114.9 L241.7,108.8 L258.9,102.6 L277.5,96.3 L297.4,90.0 L318.6,83.9 L341.0,78.1 L364.6,72.9 L389.2,68.4 L414.7,64.8 L440.9,62.2 L467.6,60.9 L494.5,60.9 L521.3,62.4 L547.7,65.4 L573.2,69.9 L597.6,75.9 L620.4,83.4 L641.2,92.2 L659.6,102.3 L675.2,113.3 L687.7,125.1 L696.7,137.4 L702.0,150.0Z"/><path d="M642.0,150.0 L643.1,159.8 L641.2,169.4 L636.1,178.6 L627.9,187.2 L616.7,195.0 L602.6,201.9 L586.0,207.7 L566.9,212.4 L545.9,216.0 L523.2,218.3 L499.1,219.4 L474.2,219.5 L448.8,218.4 L423.4,216.4 L398.2,213.6 L373.7,210.1 L350.3,206.0 L328.2,201.5 L307.8,196.8 L289.1,191.9 L272.5,186.9 L257.9,182.1 L245.6,177.4 L235.4,172.9 L227.4,168.6 L221.6,164.5 L217.9,160.7 L216.1,157.0 L216.2,153.5 L218.0,150.0 L221.5,146.5 L226.4,143.0 L232.8,139.3 L240.5,135.5 L249.5,131.4 L259.6,127.1 L270.9,122.6 L283.2,117.9 L296.7,113.1 L311.2,108.1 L326.7,103.2 L343.2,98.5 L360.7,94.0 L379.0,89.9 L398.2,86.4 L418.1,83.6 L438.5,81.6 L459.3,80.5 L480.2,80.6 L501.1,81.7 L521.7,84.0 L541.6,87.6 L560.7,92.3 L578.4,98.1 L594.6,105.0 L609.0,112.8 L621.1,121.4 L630.8,130.6 L637.8,140.2 L642.0,150.0Z"/><path d="M586.0,150.0 L586.8,157.2 L585.4,164.3 L581.6,171.1 L575.6,177.4 L567.4,183.1 L557.0,188.2 L544.8,192.5 L530.8,195.9 L515.3,198.5 L498.6,200.3 L480.9,201.1 L462.5,201.1 L443.9,200.3 L425.1,198.9 L406.6,196.8 L388.6,194.2 L371.4,191.2 L355.1,187.9 L340.1,184.4 L326.3,180.8 L314.1,177.2 L303.4,173.6 L294.3,170.1 L286.8,166.8 L280.9,163.7 L276.7,160.7 L273.9,157.9 L272.6,155.2 L272.7,152.6 L274.0,150.0 L276.5,147.4 L280.2,144.8 L284.9,142.1 L290.6,139.3 L297.2,136.3 L304.6,133.2 L312.9,129.9 L322.0,126.4 L331.9,122.8 L342.6,119.2 L354.0,115.6 L366.1,112.1 L379.0,108.8 L392.5,105.8 L406.6,103.2 L421.2,101.1 L436.2,99.7 L451.5,98.9 L467.0,98.9 L482.3,99.7 L497.5,101.5 L512.2,104.1 L526.1,107.5 L539.2,111.8 L551.1,116.9 L561.7,122.6 L570.6,128.9 L577.8,135.7 L582.9,142.8 L586.0,150.0Z"/><path d="M534.0,150.0 L534.6,154.8 L533.6,159.5 L531.1,164.0 L527.1,168.3 L521.6,172.1 L514.7,175.5 L506.5,178.3 L497.2,180.6 L486.9,182.4 L475.7,183.5 L463.9,184.1 L451.7,184.1 L439.2,183.6 L426.7,182.6 L414.4,181.2 L402.4,179.5 L390.9,177.5 L380.1,175.3 L370.0,172.9 L360.9,170.5 L352.7,168.1 L345.6,165.7 L339.5,163.4 L334.5,161.2 L330.6,159.1 L327.8,157.1 L325.9,155.2 L325.1,153.4 L325.1,151.7 L326.0,150.0 L327.7,148.3 L330.1,146.6 L333.3,144.8 L337.0,142.9 L341.4,140.9 L346.4,138.8 L351.9,136.6 L358.0,134.3 L364.6,131.9 L371.7,129.5 L379.3,127.1 L387.4,124.7 L396.0,122.5 L405.0,120.5 L414.4,118.8 L424.1,117.4 L434.2,116.4 L444.4,115.9 L454.6,115.9 L464.9,116.5 L475.0,117.6 L484.8,119.4 L494.1,121.7 L502.8,124.5 L510.8,127.9 L517.8,131.7 L523.8,136.0 L528.5,140.5 L532.0,145.2 L534.0,150.0Z"/><path d="M486.0,150.0 L486.3,152.6 L485.8,155.1 L484.4,157.6 L482.3,159.8 L479.3,161.9 L475.6,163.7 L471.2,165.3 L466.2,166.5 L460.6,167.4 L454.6,168.0 L448.3,168.3 L441.7,168.3 L435.0,168.1 L428.2,167.5 L421.6,166.8 L415.1,165.9 L409.0,164.8 L403.1,163.6 L397.7,162.4 L392.8,161.1 L388.4,159.8 L384.5,158.5 L381.3,157.2 L378.6,156.0 L376.5,154.9 L375.0,153.8 L374.0,152.8 L373.5,151.9 L373.5,150.9 L374.0,150.0 L374.9,149.1 L376.2,148.1 L377.9,147.2 L379.9,146.2 L382.3,145.1 L385.0,144.0 L388.0,142.8 L391.2,141.5 L394.8,140.2 L398.6,138.9 L402.7,137.6 L407.1,136.4 L411.7,135.2 L416.5,134.1 L421.6,133.2 L426.8,132.5 L432.2,131.9 L437.7,131.7 L443.3,131.7 L448.8,132.0 L454.2,132.6 L459.5,133.5 L464.5,134.7 L469.2,136.3 L473.5,138.1 L477.3,140.2 L480.5,142.4 L483.0,144.9 L484.9,147.4 L486.0,150.0Z"/></svg>
-  <div class="container mast-inner">
-    <p class="affil">School of Earth and Atmospheric Sciences, Georgia Institute of Technology</p>
-    <h1>Alessandro Raganato</h1>
-    <p class="title">Ph.D. Candidate</p>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#home"><b>Alessandro Raganato</b><span id="eq">ẋ = σ(y − x)</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#home" data-page="home">Home</a></li>
+        <li><a href="#research" data-page="research">Research</a></li>
+        <li><a href="#publications" data-page="publications">Publications</a></li>
+        <li><a href="#cv" data-page="cv">CV</a></li>
+        <li><a href="#teaching" data-page="teaching">Teaching</a></li>
+        <li><a href="#contact" data-page="contact">Contact</a></li>
+      </ul>
+    </nav>
   </div>
 </header>
 
-<nav class="primary" aria-label="Main">
-  <div class="container">
-    <ul>
-      <li><a href="#home" data-page="home">Home</a></li>
-      <li><a href="#research" data-page="research">Research</a></li>
-      <li><a href="#publications" data-page="publications">Publications</a></li>
-      <li><a href="#cv" data-page="cv">Curriculum Vitae</a></li>
-      <li><a href="#teaching" data-page="teaching">Teaching</a></li>
-      <li><a href="#contact" data-page="contact">Contact</a></li>
-    </ul>
-  </div>
-</nav>
+<main id="main" class="wrap" tabindex="-1">
 
-<main id="main" class="container" tabindex="-1">
-
-<!-- ===================== HOME ===================== -->
+<!-- ===================== HOME · Lorenz attractor ===================== -->
 <section class="page" id="page-home" aria-label="Home">
-  <div class="home-grid">
-    <div class="home-aside">
-      <img class="portrait" src="portrait.jpg" alt="Portrait of Alessandro Raganato" width="640" height="800">
-      <div class="card">
-        <p><strong>Alessandro Raganato</strong>Office 3166, Ford Building<br>School of Earth and Atmospheric Sciences<br>Georgia Institute of Technology<br>Atlanta, GA</p>
-        <p><a href="mailto:araganato3@gatech.edu">araganato3@gatech.edu</a><br><a href="https://scholar.google.com/citations?user=MlIGTbAAAAAJ" target="_blank" rel="noopener">Google Scholar</a><br><a href="https://orcid.org/0009-0009-1325-5831" target="_blank" rel="noopener">ORCID</a><br><a href="https://github.com/AlessandroRaganato" target="_blank" rel="noopener">GitHub</a><br><a href="cv.pdf" target="_blank" rel="noopener">Curriculum Vitae (PDF)</a></p>
-      </div>
+  <div class="hero">
+    <div class="text">
+      <p class="kicker">Climate physics · Georgia Tech</p>
+      <h1 class="display">Alessandro <i>Raganato</i></h1>
+      <p class="lead">Ph.D. Candidate</p>
+      <p class="note">Lorenz (1963), σ = 10, ρ = 28, β = 8/3, coloured by time.</p>
     </div>
-    <div class="bio">
-      <p>I am a Ph.D. candidate in Physics and Ocean Science at the Georgia Institute of Technology, advised by Professor Annalisa Bracco in the School of Earth and Atmospheric Sciences.</p>
-      <p>My research sits at the intersection of climate dynamics and the physics of complex systems. I study the variability of the ocean, with particular attention to the Atlantic Meridional Overturning Circulation, and develop data-driven methods to evaluate how faithfully climate models reproduce it and its future projections. My work draws on dimensionality reduction, manifold learning and information theory, applied to reanalyses and climate models. I collaborate with Los Alamos National Laboratory through the DOE-supported ImPACTS SciDAC project.</p>
-      <p>Before Georgia Tech, I was a scientific consultant in the Earth System Physics Section of the International Centre for Theoretical Physics in Trieste, where I studied the atmospheric teleconnections between the Indian Ocean Dipole, ENSO and the North Atlantic climate. I received my M.Sc. in Physics <i>cum laude</i> from the University of Trieste.</p>
-      <p>Outside research, I am a big Dave Matthews Band fan, and in my free time I enjoy watching movies and reading. My three favorite books, in no particular order, are <i>One Hundred Years of Solitude</i>, <i>Anna Karenina</i> and <i>The Count of Monte Cristo</i>.</p>
-
-      <div class="block">
-        <h4>Recent news</h4>
-        <ul class="news">
-          <li><time>Dec 2026</time><span>Presenting a poster at the AGU Annual Meeting 2026 in San Francisco, CA.</span></li>
-          <li><time>Sep 2026</time><span>New paper on AMOC analyses in models and reanalyses out now in the <i>Journal of Climate</i>. <a href="https://doi.org/10.1175/JCLI-D-25-0618.1" target="_blank" rel="noopener">DOI</a></span></li>
-          <li><time>Aug 2026</time><span>Took part in the E3SM Webinar series.</span></li>
-          <li><time>May 2026</time><span>Attended the ImPACTS SciDAC All Hands Annual Meeting at Los Alamos, NM.</span></li>  
-        </ul>
-      </div>
+    <div class="plot" style="flex:1.6 1 520px;min-width:0;aspect-ratio:1100/760">
+      <svg viewBox="0 0 1100 760" aria-hidden="true" focusable="false" stroke-width="1" stroke-opacity=".85"><path d="M270.8,340.7 L268.1,331.8 L266.6,323.5 L266.5,316.2 L267.7,309.9 L270.2,304.8 L274.1,301.1 L279.3,298.8 L285.6,298.0 L292.9,298.5 L301.0,300.5 L309.8,303.6 L319.1,307.9 L328.6,313.1 L338.2,319.1 L347.6,325.8 L356.9,333.0 L365.7,340.6 L374.0,348.5 L381.7,356.5 L388.6,364.6 L394.9,372.6 L400.3,380.6 L405.0,388.5 L408.8,396.1 L411.8,403.5 L414.0,410.5 L415.3,417.3 L415.9,423.6 L415.7,429.6 L414.7,435.0 L412.9,440.0 L410.5,444.4 L407.3,448.3 L403.3,451.4 L398.7,453.9 L393.4,455.6 L387.5,456.6 L380.9,456.6 L373.7,455.7 L365.9,453.8 L357.6,450.8 L348.8,446.8 L339.6,441.5 L330.0,435.1 L320.3,427.6 L310.4,418.8 L300.5,408.9 L290.9,398.1 L281.7,386.3 L273.1,373.9 L265.3,361.0 L258.5,347.9 L253.0,335.0 L249.0,322.7 L246.7,311.2 L246.1,300.9 L247.5,292.2 L250.7,285.2 L255.9,280.2 L262.8,277.3 L271.3,276.4 L281.2,277.5 L292.2,280.4 L304.1,285.0 L316.6,291.1 L329.4,298.3 L342.1,306.5 L354.7,315.4 L366.8,324.8 L378.2,334.6 L388.9,344.6 L398.8,354.7 L407.6,364.7 L415.5,374.7 L422.4,384.5 L428.3,394.1 L433.1,403.4 L437.0,412.4 L439.9,421.1 L441.8,429.4 L442.9,437.3 L443.1,444.8 L442.4,451.8 L440.9,458.3 L438.6,464.3 L435.4,469.7 L431.6,474.5 L426.9,478.6 L421.4,482.0 L415.2,484.5 L408.3,486.2 L400.5,486.9 L392.0,486.6 L382.8,485.1 L372.8,482.3 L362.1,478.2 L350.8,472.7 L338.9,465.6 L326.5,456.9 L313.8,446.6 L300.8,434.6 L287.8,421.0 L275.1,405.9 L262.9,389.5 L251.4,372.1 L241.2,354.0 L232.4,335.8 L225.4,317.9 L220.7,300.9 L218.4,285.4 L218.7,272.0 L221.8,261.2 L227.7,253.2 L236.3,248.3 L247.3,246.5 L260.5,247.6 L275.4,251.5 L291.6,257.7 L308.7,265.9 L326.1,275.7 L343.6,286.6 L360.6,298.4 L377.0,310.7 L392.4,323.3 L406.8,335.9 L419.9,348.5 L431.7,361.0 L442.2,373.2 L451.4,385.1 L459.3,396.7 L466.0,408.0 L471.5,418.9 L475.9,429.5 L479.2,439.7 L481.5,449.5 L483.0,458.8 L483.5,467.8 L483.2,476.4 L482.2,484.5 L480.4,492.2 L477.8,499.4 L474.5,506.1 L470.4,512.2 L465.6,517.7 L460.1,522.6 L453.8,526.8 L446.7,530.2 L438.7,532.8 L429.9,534.4 L420.2,534.9 L409.6,534.2 L398.0,532.1 L385.4,528.5 L371.9,523.2 L357.4,516.1 L342.0,506.8 L325.8,495.3 L308.8,481.5 L291.4,465.1 L273.7,446.1 L256.0,424.7 L238.9,401.1 L222.7,375.7 L208.0,349.0 L195.4,321.8 L185.5,295.2 L178.9,270.1 L176.1,247.6 L177.6,228.8 L183.4,214.5 L193.5,205.1 L207.8,200.9 L225.6,201.6 L246.4,206.7 L269.5,215.6 L293.9,227.4 L319.1,241.4 L344.1,256.7 L368.6,272.9 L391.9,289.3 L413.7,305.7 L433.8,321.9 L452.1,337.6 L468.5,352.9 L483.1,367.6 L495.8,381.7 L506.9,395.4 L516.5,408.5 L524.7,421.1 L531.6,433.3 L537.3,445.1 L542.1,456.5 L546.1,467.4 L549.2,478.1 L551.7,488.3 L553.7,498.3 L555.1,507.9 L556.1,517.1 L556.8,526.1 L557.1,534.8 L557.0,543.2 L556.7,551.4 L556.2,559.2 L555.4,566.8 L554.4,574.2 L553.1,581.2 L551.6,588.1 L549.8,594.6 L547.8,601.0 L545.5,607.0 L542.9,612.9 L540.0,618.4 L536.7,623.7 L533.0,628.7 L528.8,633.4 L524.2,637.8 L519.0,641.8 L513.2,645.4 L506.7,648.6 L499.5,651.3 L491.3,653.4 L482.3,654.8 L472.2,655.4 L460.9,655.1 L448.4,653.6 L434.5,650.7 L419.0,646.2 L401.9,639.6 L383.0,630.7 L362.3,618.9 L339.8,603.7 L315.4,584.7 L289.2,561.1 L261.6,532.7 L232.9,498.8 L203.6,459.5 L174.7,415.1 L147.2,366.3 L122.5,314.6 L102.1,262.2 L87.5,212.1 L80.4,167.5 L81.9,131.4 L92.7,106.3 L112.8,93.3 L141.4,92.5 L177.2,102.2 L218.3,120.2 L262.6,143.6 L308.2,170.1 L353.4,197.3 L396.7,223.9 L437.2,249.0 L474.5,272.1 L508.1,293.0 L538.0,311.8 L564.4,328.8 L587.6,344.0 L607.8,357.9 L625.4,370.4 L640.8,381.8 L654.2,392.3 L666.0,401.9 L676.5,410.7 L686.0,418.7 L694.7,426.0 L702.8,432.6 L710.5,438.5 L718.0,443.7 L725.4,448.1 L732.8,451.8 L740.4,454.7 L748.1,456.7 L756.2,457.8 L764.5,457.9 L773.2,457.1 L782.3,455.1 L791.7,452.1 L801.5,447.8 L811.6,442.4 L821.9,435.7 L832.3,427.7 L842.8,418.5 L853.2,408.2 L863.2,396.8 L872.8,384.5 L881.8,371.5 L889.8,358.1 L896.6,344.6 L902.1,331.3 L906.0,318.6 L908.1,306.9 L908.4,296.5 L906.6,287.8 L902.9,281.0 L897.2,276.3 L889.6,273.8 L880.5,273.4 L869.9,275.0 L858.2,278.5 L845.7,283.7 L832.6,290.2 L819.4,298.0 L806.2,306.7 L793.3,316.0 L780.9,325.9 L769.3,336.0 L758.4,346.4 L748.5,356.7 L739.6,367.0 L731.7,377.2 L724.8,387.2 L719.0,397.0 L714.3,406.4 L710.5,415.6 L707.7,424.4 L705.8,432.8 L704.9,440.9 L704.8,448.5 L705.6,455.6 L707.3,462.2 L709.7,468.3 L712.9,473.8 L716.9,478.7 L721.7,482.9 L727.3,486.3 L733.6,489.0 L740.7,490.7 L748.6,491.5 L757.3,491.2 L766.8,489.8 L777.0,487.1 L787.9,483.0 L799.5,477.4 L811.7,470.2 L824.5,461.4 L837.6,450.8 L851.0,438.6 L864.4,424.6 L877.7,409.0 L890.5,392.0 L902.4,373.9 L913.2,355.1 L922.5,336.0 L929.9,317.2 L935.1,299.4 L937.7,283.1 L937.5,269.0 L934.4,257.5 L928.3,249.1 L919.5,243.9 L908.0,242.0 L894.3,243.2 L878.8,247.2 L861.9,253.8 L844.1,262.4 L826.0,272.6 L807.8,284.0 L790.1,296.2 L773.1,308.9 L757.0,321.9 L742.2,334.9" stroke="#3b528b"></path><path d="M742.2,334.9 L728.6,347.8 L716.3,360.6 L705.5,373.1 L696.0,385.3 L687.8,397.2 L680.9,408.7 L675.1,419.8 L670.5,430.6 L667.0,441.0 L664.4,451.0 L662.8,460.6 L662.1,469.8 L662.1,478.6 L662.9,487.0 L664.5,495.0 L666.8,502.5 L669.9,509.5 L673.6,516.0 L678.0,521.9 L683.2,527.3 L689.2,532.0 L695.9,535.9 L703.4,539.1 L711.7,541.4 L721.0,542.7 L731.2,542.9 L742.3,541.8 L754.5,539.3 L767.6,535.3 L781.8,529.4 L797.0,521.5 L813.1,511.4 L830.1,498.9 L847.8,483.9 L866.1,466.1 L884.6,445.7 L903.0,422.7 L920.8,397.4 L937.5,370.2 L952.6,341.8 L965.2,313.1 L974.9,285.1 L980.9,259.1 L982.7,236.3 L980.0,217.6 L972.6,204.0 L960.6,195.7 L944.4,193.0 L924.6,195.4 L901.8,202.3 L876.9,212.9 L850.8,226.3 L824.3,241.6 L798.1,258.1 L772.8,275.1 L748.9,292.3 L726.6,309.2 L706.2,325.6 L687.8,341.6 L671.4,357.0 L656.9,371.7 L644.2,385.9 L633.1,399.6 L623.7,412.7 L615.5,425.3 L608.7,437.4 L602.8,449.1 L598.0,460.4 L593.9,471.4 L590.5,481.9 L587.7,492.1 L585.4,502.0 L583.5,511.5 L581.9,520.8 L580.6,529.7 L579.6,538.4 L578.7,546.8 L578.0,554.9 L577.5,562.7 L577.0,570.4 L576.6,577.7 L576.3,584.9 L576.0,591.8 L575.8,598.4 L575.6,604.9 L575.4,611.2 L575.2,617.3 L575.1,623.1 L574.9,628.8 L574.7,634.3 L574.6,639.7 L574.4,644.8 L574.2,649.8 L574.0,654.7 L573.8,659.4 L573.5,663.9 L573.3,668.3 L573.0,672.6 L572.6,676.7 L572.2,680.7 L571.8,684.5 L571.3,688.2 L570.8,691.9 L570.2,695.4 L569.5,698.7 L568.7,702.0 L567.8,705.2 L566.9,708.2 L565.7,711.2 L564.5,714.0 L563.1,716.8 L561.5,719.4 L559.7,721.9 L557.6,724.3 L555.3,726.7 L552.7,728.8 L549.7,730.9 L546.3,732.8 L542.5,734.6 L538.1,736.2 L533.2,737.5 L527.7,738.6 L521.3,739.5 L514.2,739.9 L506.1,739.9 L496.9,739.4 L486.4,738.2 L474.6,736.1 L461.3,732.9 L446.2,728.3 L429.3,722.0 L410.2,713.5 L388.8,702.3 L365.0,687.7 L338.6,669.0 L309.5,645.2 L277.9,615.5 L243.9,579.0 L208.0,534.8 L171.0,482.5 L134.1,422.4 L98.9,355.6 L67.4,284.6 L42.0,213.1 L25.5,146.2 L20.0,89.4 L27.4,47.7 L48.3,24.4 L82.3,20.2 L127.3,32.7 L180.7,58.0 L239.1,91.1 L299.5,127.3 L359.1,163.1 L415.9,196.3 L468.5,225.6 L516.3,250.6 L558.9,271.6 L596.4,289.0 L629.2,303.3 L657.5,314.9 L681.8,324.4 L702.7,332.1 L720.5,338.4 L735.6,343.6 L748.4,347.8 L759.2,351.3 L768.4,354.2 L776.1,356.6 L782.6,358.6 L788.0,360.3 L792.6,361.8 L796.5,363.0 L799.7,364.0 L802.4,364.9 L804.6,365.7 L806.5,366.4 L808.1,367.0 L809.5,367.5 L810.6,368.0 L811.5,368.3 L812.3,368.7 L813.0,369.0 L813.6,369.3 L814.1,369.5 L814.6,369.7 L815.0,369.9 L815.3,370.0 L815.6,370.1 L815.9,370.2 L816.2,370.3 L816.5,370.3 L816.7,370.3 L817.0,370.3 L817.2,370.2 L817.4,370.2 L817.6,370.1 L817.8,370.0 L818.0,369.9 L818.2,369.8 L818.4,369.6 L818.5,369.5 L818.7,369.3 L818.8,369.2 L818.9,369.0 L819.0,368.9 L819.1,368.7 L819.1,368.6 L819.1,368.5 L819.2,368.3 L819.1,368.2 L819.1,368.1 L819.1,368.1 L819.0,368.0 L818.9,368.0 L818.8,367.9 L818.7,367.9 L818.6,368.0 L818.4,368.0 L818.3,368.1 L818.1,368.1 L817.9,368.2 L817.8,368.3 L817.6,368.5 L817.4,368.6 L817.3,368.8 L817.1,368.9 L817.0,369.1 L816.9,369.3 L816.7,369.4 L816.6,369.6 L816.6,369.8 L816.5,370.0 L816.5,370.1 L816.4,370.3 L816.4,370.4 L816.5,370.5 L816.5,370.6 L816.6,370.7 L816.7,370.8 L816.8,370.8 L816.9,370.8 L817.0,370.8 L817.2,370.8 L817.3,370.8 L817.5,370.7 L817.7,370.6 L817.9,370.5 L818.1,370.4 L818.3,370.2 L818.4,370.0 L818.6,369.9 L818.8,369.7 L819.0,369.5 L819.1,369.3 L819.2,369.1 L819.3,368.9 L819.4,368.7 L819.5,368.5 L819.5,368.3 L819.6,368.2 L819.5,368.0 L819.5,367.9 L819.5,367.8 L819.4,367.7 L819.3,367.6 L819.2,367.6 L819.0,367.5 L818.8,367.6 L818.7,367.6 L818.5,367.7 L818.3,367.8 L818.1,367.9 L817.8,368.0 L817.6,368.2 L817.4,368.3 L817.2,368.5 L817.0,368.7 L816.8,368.9 L816.6,369.2 L816.5,369.4 L816.3,369.6 L816.2,369.8 L816.1,370.1 L816.1,370.3 L816.0,370.5 L816.0,370.6 L816.0,370.8 L816.1,370.9 L816.1,371.1 L816.2,371.2 L816.4,371.2 L816.5,371.3 L816.7,371.3 L816.9,371.3 L817.1,371.2 L817.3,371.1 L817.5,371.0 L817.8,370.9 L818.0,370.7 L818.3,370.6 L818.5,370.3 L818.7,370.1 L819.0,369.9 L819.2,369.6 L819.4,369.4 L819.5,369.1 L819.7,368.9 L819.8,368.6 L819.9,368.4 L820.0,368.1 L820.0,367.9 L820.0,367.7 L820.0,367.5 L819.9,367.4 L819.9,367.3 L819.7,367.2 L819.6,367.1 L819.4,367.1 L819.2,367.1 L819.0,367.1 L818.7,367.2 L818.5,367.3 L818.2,367.4 L817.9,367.6 L817.7,367.7 L817.4,368.0 L817.1,368.2 L816.9,368.4 L816.6,368.7 L816.4,369.0 L816.2,369.3 L816.0,369.6 L815.8,369.9 L815.7,370.1 L815.6,370.4 L815.5,370.7 L815.5,370.9 L815.5,371.1 L815.5,371.3 L815.6,371.5 L815.7,371.6 L815.9,371.7 L816.0,371.8 L816.2,371.8 L816.5,371.8 L816.7,371.8 L817.0,371.7 L817.3,371.6 L817.6,371.4 L817.9,371.2 L818.2,371.0 L818.5,370.8 L818.8,370.5 L819.1,370.2 L819.4,369.9 L819.7,369.6 L819.9,369.2 L820.1,368.9 L820.3,368.6 L820.4,368.3 L820.5,367.9 L820.6,367.7" stroke="#32648e"></path><path d="M820.6,367.8 L820.6,367.5 L820.6,367.3 L820.6,367.0 L820.5,366.8 L820.4,366.7 L820.2,366.5 L820.1,366.5 L819.8,366.4 L819.6,366.4 L819.3,366.5 L819.0,366.6 L818.6,366.7 L818.3,366.9 L817.9,367.1 L817.6,367.3 L817.2,367.6 L816.9,367.9 L816.5,368.2 L816.2,368.6 L815.9,368.9 L815.7,369.3 L815.4,369.7 L815.2,370.0 L815.0,370.4 L814.9,370.8 L814.8,371.1 L814.8,371.4 L814.8,371.7 L814.9,371.9 L815.0,372.1 L815.1,372.3 L815.3,372.4 L815.5,372.5 L815.8,372.6 L816.1,372.5 L816.4,372.5 L816.7,372.4 L817.1,372.2 L817.5,372.0 L817.9,371.8 L818.3,371.5 L818.7,371.2 L819.1,370.8 L819.5,370.5 L819.8,370.1 L820.2,369.6 L820.5,369.2 L820.7,368.8 L821.0,368.4 L821.2,368.0 L821.3,367.6 L821.4,367.2 L821.4,366.8 L821.4,366.5 L821.3,366.2 L821.2,366.0 L821.0,365.8 L820.8,365.7 L820.5,365.6 L820.2,365.6 L819.8,365.6 L819.5,365.7 L819.0,365.9 L818.6,366.1 L818.2,366.3 L817.7,366.6 L817.2,367.0 L816.8,367.3 L816.3,367.7 L815.9,368.2 L815.5,368.6 L815.2,369.1 L814.8,369.6 L814.6,370.0 L814.3,370.5 L814.1,371.0 L814.0,371.4 L813.9,371.8 L813.9,372.2 L814.0,372.5 L814.1,372.8 L814.2,373.1 L814.4,373.3 L814.7,373.4 L815.0,373.5 L815.4,373.5 L815.8,373.4 L816.2,373.3 L816.7,373.2 L817.2,372.9 L817.7,372.7 L818.2,372.3 L818.7,371.9 L819.2,371.5 L819.7,371.0 L820.2,370.5 L820.6,370.0 L821.0,369.5 L821.4,368.9 L821.7,368.4 L822.0,367.8 L822.2,367.3 L822.3,366.8 L822.4,366.3 L822.4,365.9 L822.3,365.5 L822.2,365.2 L822.0,364.9 L821.7,364.7 L821.4,364.6 L821.0,364.6 L820.6,364.6 L820.1,364.7 L819.6,364.8 L819.1,365.0 L818.5,365.3 L817.9,365.7 L817.3,366.1 L816.7,366.6 L816.1,367.1 L815.6,367.6 L815.1,368.2 L814.6,368.8 L814.2,369.4 L813.8,370.0 L813.4,370.6 L813.2,371.2 L813.0,371.8 L812.8,372.3 L812.8,372.8 L812.8,373.3 L812.9,373.7 L813.1,374.0 L813.3,374.3 L813.6,374.5 L814.0,374.6 L814.4,374.7 L814.9,374.7 L815.4,374.6 L816.0,374.4 L816.6,374.1 L817.3,373.8 L817.9,373.4 L818.6,372.9 L819.3,372.4 L819.9,371.8 L820.5,371.2 L821.1,370.5 L821.7,369.8 L822.2,369.1 L822.6,368.4 L823.0,367.7 L823.3,367.0 L823.5,366.4 L823.6,365.8 L823.7,365.2 L823.6,364.7 L823.5,364.2 L823.3,363.9 L823.0,363.6 L822.6,363.4 L822.1,363.2 L821.6,363.2 L821.0,363.3 L820.4,363.4 L819.7,363.7 L819.0,364.0 L818.2,364.5 L817.5,365.0 L816.7,365.5 L816.0,366.1 L815.2,366.8 L814.6,367.5 L813.9,368.3 L813.3,369.1 L812.8,369.8 L812.3,370.6 L812.0,371.4 L811.7,372.1 L811.5,372.9 L811.3,373.5 L811.3,374.1 L811.4,374.7 L811.6,375.2 L811.8,375.5 L812.2,375.9 L812.6,376.1 L813.1,376.2 L813.7,376.2 L814.4,376.1 L815.1,376.0 L815.9,375.7 L816.7,375.3 L817.5,374.8 L818.4,374.3 L819.2,373.6 L820.1,372.9 L820.9,372.1 L821.7,371.3 L822.4,370.4 L823.1,369.5 L823.7,368.6 L824.2,367.7 L824.6,366.8 L825.0,366.0 L825.2,365.1 L825.3,364.4 L825.3,363.7 L825.2,363.0 L825.0,362.5 L824.6,362.1 L824.2,361.8 L823.6,361.6 L823.0,361.5 L822.3,361.5 L821.5,361.7 L820.6,362.0 L819.7,362.3 L818.7,362.8 L817.8,363.4 L816.8,364.1 L815.8,364.9 L814.9,365.7 L814.0,366.6 L813.1,367.6 L812.3,368.6 L811.6,369.6 L811.0,370.6 L810.5,371.6 L810.0,372.5 L809.7,373.5 L809.5,374.3 L809.4,375.2 L809.5,375.9 L809.6,376.5 L809.9,377.1 L810.3,377.5 L810.8,377.9 L811.5,378.1 L812.2,378.2 L813.0,378.2 L813.9,378.0 L814.8,377.7 L815.8,377.3 L816.9,376.7 L818.0,376.1 L819.0,375.3 L820.1,374.4 L821.2,373.5 L822.2,372.4 L823.2,371.3 L824.1,370.2 L824.9,369.0 L825.7,367.9 L826.3,366.7 L826.8,365.6 L827.1,364.5 L827.3,363.4 L827.4,362.5 L827.3,361.6 L827.1,360.9 L826.7,360.3 L826.2,359.8 L825.6,359.5 L824.8,359.3 L823.9,359.3 L822.9,359.4 L821.8,359.7 L820.7,360.2 L819.5,360.7 L818.3,361.4 L817.0,362.3 L815.8,363.2 L814.5,364.3 L813.4,365.4 L812.2,366.6 L811.2,367.8 L810.2,369.1 L809.4,370.4 L808.6,371.6 L808.0,372.9 L807.6,374.1 L807.2,375.3 L807.1,376.3 L807.0,377.3 L807.2,378.2 L807.5,379.0 L807.9,379.6 L808.5,380.1 L809.2,380.5 L810.1,380.7 L811.0,380.7 L812.1,380.6 L813.3,380.3 L814.6,379.9 L815.9,379.3 L817.2,378.5 L818.6,377.6 L820.0,376.5 L821.4,375.4 L822.8,374.1 L824.0,372.7 L825.3,371.3 L826.4,369.8 L827.4,368.2 L828.2,366.7 L829.0,365.2 L829.5,363.8 L829.9,362.4 L830.1,361.1 L830.1,360.0 L829.9,358.9 L829.5,358.1 L828.9,357.4 L828.2,356.9 L827.2,356.6 L826.2,356.5 L824.9,356.5 L823.6,356.8 L822.1,357.3 L820.6,358.0 L819.0,358.8 L817.4,359.8 L815.8,361.0 L814.2,362.3 L812.7,363.7 L811.2,365.2 L809.8,366.7 L808.5,368.3 L807.4,370.0 L806.4,371.6 L805.5,373.2 L804.9,374.8 L804.4,376.3 L804.0,377.7 L803.9,379.0 L804.0,380.2 L804.3,381.3 L804.7,382.2 L805.4,382.9 L806.2,383.5 L807.2,383.8 L808.4,384.0 L809.7,384.0 L811.1,383.7 L812.7,383.3 L814.3,382.6 L816.1,381.7 L817.8,380.6 L819.6,379.4 L821.4,378.0 L823.2,376.4 L824.9,374.7 L826.5,372.9 L828.0,371.0 L829.4,369.0 L830.6,367.1 L831.6,365.1 L832.4,363.2 L833.1,361.4 L833.4,359.6 L833.6,358.1 L833.4,356.6" stroke="#2b748e"></path><path d="M833.5,357.3 L833.3,356.0 L832.8,354.9 L832.0,354.0 L831.1,353.3 L829.9,353.0 L828.4,352.8 L826.9,352.9 L825.1,353.3 L823.2,354.0 L821.3,354.9 L819.2,356.0 L817.2,357.3 L815.1,358.8 L813.0,360.4 L811.1,362.2 L809.2,364.2 L807.4,366.1 L805.8,368.2 L804.3,370.3 L803.0,372.4 L801.9,374.4 L801.1,376.4 L800.5,378.3 L800.1,380.1 L799.9,381.8 L800.0,383.3 L800.4,384.7 L800.9,385.8 L801.8,386.8 L802.8,387.5 L804.1,388.0 L805.6,388.2 L807.2,388.2 L809.1,387.9 L811.0,387.4 L813.1,386.5 L815.3,385.4 L817.6,384.1 L819.8,382.5 L822.1,380.7 L824.4,378.7 L826.6,376.5 L828.7,374.2 L830.7,371.7 L832.4,369.2 L834.0,366.7 L835.4,364.1 L836.5,361.7 L837.3,359.3 L837.8,357.0 L838.0,354.9 L837.8,353.1 L837.4,351.5 L836.6,350.2 L835.5,349.2 L834.0,348.5 L832.4,348.2 L830.4,348.2 L828.2,348.6 L825.9,349.2 L823.4,350.2 L820.8,351.5 L818.1,353.1 L815.5,355.0 L812.8,357.0 L810.2,359.2 L807.7,361.6 L805.4,364.1 L803.2,366.7 L801.2,369.3 L799.5,372.0 L798.0,374.6 L796.7,377.2 L795.8,379.7 L795.1,382.0 L794.8,384.3 L794.8,386.3 L795.0,388.1 L795.6,389.8 L796.5,391.1 L797.7,392.2 L799.1,393.0 L800.8,393.5 L802.8,393.7 L805.0,393.6 L807.4,393.1 L810.0,392.3 L812.7,391.1 L815.5,389.6 L818.4,387.8 L821.3,385.7 L824.3,383.3 L827.1,380.6 L829.9,377.7 L832.6,374.6 L835.0,371.4 L837.3,368.1 L839.2,364.8 L840.9,361.5 L842.2,358.3 L843.1,355.3 L843.6,352.4 L843.6,349.9 L843.3,347.6 L842.5,345.7 L841.3,344.1 L839.7,343.0 L837.7,342.4 L835.3,342.2 L832.6,342.4 L829.7,343.1 L826.6,344.2 L823.3,345.7 L819.8,347.6 L816.4,349.8 L812.9,352.3 L809.6,355.1 L806.3,358.0 L803.2,361.2 L800.3,364.4 L797.6,367.7 L795.2,371.1 L793.1,374.4 L791.4,377.7 L790.0,380.9 L789.0,384.0 L788.3,386.9 L788.0,389.7 L788.1,392.1 L788.6,394.4 L789.5,396.3 L790.8,397.9 L792.4,399.2 L794.3,400.2 L796.6,400.7 L799.2,400.8 L802.0,400.5 L805.1,399.8 L808.5,398.7 L812.0,397.1 L815.6,395.1 L819.3,392.7 L823.1,389.9 L826.8,386.7 L830.5,383.2 L834.1,379.4 L837.4,375.4 L840.5,371.2 L843.4,366.9 L845.8,362.5 L847.8,358.2 L849.4,354.1 L850.4,350.2 L850.9,346.5 L850.9,343.3 L850.2,340.5 L849.0,338.1 L847.3,336.4 L845.0,335.2 L842.2,334.6 L838.9,334.5 L835.3,335.1 L831.4,336.3 L827.2,338.0 L822.8,340.1 L818.3,342.8 L813.8,345.8 L809.4,349.2 L805.1,352.9 L801.0,356.8 L797.1,360.8 L793.5,365.0 L790.2,369.2 L787.4,373.5 L784.9,377.7 L782.8,381.8 L781.3,385.8 L780.1,389.6 L779.5,393.2 L779.3,396.5 L779.6,399.6 L780.3,402.3 L781.6,404.7 L783.3,406.7 L785.4,408.2 L787.9,409.3 L790.8,410.0 L794.2,410.1 L797.8,409.7 L801.8,408.8 L806.0,407.3 L810.5,405.3 L815.1,402.7 L819.9,399.6 L824.7,395.9 L829.5,391.8 L834.2,387.2 L838.8,382.3 L843.2,377.0 L847.2,371.5 L850.8,365.9 L854.0,360.2 L856.5,354.5 L858.5,349.1 L859.8,344.0 L860.4,339.3 L860.2,335.1 L859.2,331.5 L857.5,328.6 L855.0,326.5 L851.9,325.1 L848.0,324.6 L843.7,324.8 L838.8,325.8 L833.5,327.6 L828.0,330.0 L822.2,333.1 L816.4,336.7 L810.6,340.8 L804.9,345.3 L799.4,350.1 L794.2,355.1 L789.3,360.3 L784.8,365.6 L780.8,371.0 L777.3,376.3 L774.3,381.6 L771.9,386.7 L770.0,391.7 L768.7,396.4 L768.0,400.8 L767.8,405.0 L768.3,408.8 L769.3,412.2 L770.9,415.1 L773.0,417.7 L775.6,419.7 L778.8,421.1 L782.5,422.0 L786.6,422.3 L791.1,422.0 L796.1,420.9 L801.4,419.2 L807.0,416.8 L812.9,413.7 L818.9,409.9 L825.1,405.3 L831.2,400.2 L837.4,394.3 L843.4,388.0 L849.1,381.2 L854.4,374.0 L859.3,366.5 L863.5,359.0 L867.1,351.5 L869.8,344.3 L871.7,337.4 L872.5,331.1 L872.4,325.4 L871.2,320.6 L869.0,316.8 L865.8,314.0 L861.6,312.3 L856.5,311.7 L850.7,312.1 L844.3,313.6 L837.3,316.1 L830.0,319.4 L822.4,323.5 L814.8,328.3 L807.2,333.7 L799.8,339.5 L792.8,345.7 L786.1,352.2 L779.9,358.8 L774.2,365.5 L769.1,372.2 L764.7,378.9 L760.9,385.4 L757.9,391.8 L755.5,397.9 L753.8,403.8 L752.9,409.4 L752.6,414.6 L753.0,419.5 L754.1,423.9 L755.9,427.8 L758.3,431.1 L761.4,433.9 L765.1,436.1 L769.4,437.7 L774.2,438.5 L779.6,438.6 L785.6,437.9 L792.0,436.3 L798.8,433.9 L806.1,430.5 L813.6,426.3 L821.4,421.1 L829.3,415.0 L837.3,408.0 L845.2,400.1 L852.9,391.6 L860.2,382.4 L867.0,372.7 L873.2,362.7 L878.5,352.6 L882.8,342.6 L886.0,333.0 L888.0,324.1 L888.6,316.0 L887.8,309.0 L885.5,303.3 L881.8,298.9 L876.8,296.1 L870.5,294.8 L863.1,295.0 L854.8,296.7 L845.7,299.7 L836.1,303.9 L826.2,309.1 L816.1,315.2 L806.1,322.1 L796.4,329.5 L787.0,337.3 L778.2,345.5 L770.0,353.8 L762.5,362.2 L755.8,370.6 L749.9,378.9 L744.8,387.0 L740.6,395.0 L737.2,402.7 L734.7,410.1 L733.0,417.2 L732.1,423.9 L732.1,430.2 L732.8,436.1 L734.3,441.5 L736.6,446.3 L739.6,450.5 L743.4,454.1 L747.8,457.0 L753.0,459.2 L758.9,460.6 L765.4,461.1 L772.5,460.6 L780.3,459.2 L788.7,456.7 L797.6,453.1 L807.0,448.3 L816.8,442.2 L826.9,434.9 L837.2,426.4 L847.5,416.6 L857.7,405.8 L867.6,393.8 L877.1,381.1 L885.7,367.7 L893.4,354.0 L899.9,340.2 L904.9,326.8 L908.3,314.2" stroke="#25858e"></path><path d="M906.9,320.4 L909.3,308.3 L909.9,297.4 L908.5,288.2 L905.0,281.0 L899.5,275.8 L892.2,272.8 L883.1,272.0 L872.6,273.3 L860.9,276.6 L848.3,281.6 L835.1,288.1 L821.7,295.8 L808.2,304.4 L795.1,313.8 L782.4,323.7 L770.5,333.9 L759.3,344.4 L749.1,354.8 L739.9,365.3 L731.7,375.6 L724.6,385.7 L718.6,395.6 L713.5,405.2 L709.6,414.5 L706.6,423.5 L704.5,432.1 L703.4,440.2 L703.1,448.0 L703.7,455.3 L705.2,462.1 L707.4,468.4 L710.5,474.1 L714.4,479.2 L719.0,483.6 L724.4,487.3 L730.6,490.2 L737.5,492.2 L745.3,493.3 L753.8,493.3 L763.2,492.2 L773.2,489.9 L784.1,486.2 L795.6,481.0 L807.8,474.2 L820.6,465.8 L833.8,455.6 L847.3,443.7 L860.9,430.0 L874.5,414.7 L887.6,397.8 L900.0,379.7 L911.4,360.7 L921.4,341.3 L929.5,322.0 L935.5,303.5 L938.9,286.4 L939.5,271.3 L937.2,258.8 L931.9,249.4 L923.7,243.2 L912.8,240.3 L899.5,240.7 L884.1,244.1 L867.3,250.2 L849.4,258.4 L831.0,268.4 L812.5,279.7 L794.3,291.9 L776.8,304.7 L760.3,317.7 L744.8,330.9 L730.7,344.1 L717.9,357.0 L706.5,369.7 L696.5,382.1 L687.9,394.2 L680.5,405.9 L674.4,417.2 L669.4,428.2 L665.5,438.7 L662.6,448.9 L660.6,458.7 L659.6,468.2 L659.3,477.2 L659.9,485.8 L661.1,494.0 L663.1,501.7 L665.8,509.0 L669.3,515.7 L673.4,522.0 L678.2,527.7 L683.7,532.7 L690.1,537.1 L697.2,540.8 L705.1,543.6 L713.9,545.5 L723.6,546.4 L734.3,546.1 L745.9,544.4 L758.6,541.3 L772.3,536.4 L787.1,529.7 L802.8,520.9 L819.6,509.7 L837.1,496.0 L855.4,479.7 L874.1,460.5 L892.9,438.7 L911.5,414.2 L929.3,387.5 L945.8,359.1 L960.3,329.8 L972.1,300.6 L980.5,272.6 L985.0,247.2 L985.1,225.4 L980.4,208.4 L970.8,196.7 L956.7,190.7 L938.5,190.3 L916.8,194.9 L892.5,203.7 L866.4,216.0 L839.5,230.6 L812.5,246.9 L786.1,264.0 L760.8,281.4 L737.1,298.7 L715.3,315.6 L695.4,332.1 L677.6,347.9 L661.8,363.1 L647.8,377.7 L635.7,391.7 L625.2,405.2 L616.1,418.1 L608.4,430.5 L601.8,442.5 L596.3,454.1 L591.6,465.2 L587.6,476.0 L584.3,486.4 L581.5,496.5 L579.1,506.2 L577.1,515.6 L575.4,524.7 L573.9,533.5 L572.5,542.0 L571.3,550.3 L570.2,558.3 L569.1,566.0 L568.1,573.5 L567.1,580.7 L566.0,587.7 L565.0,594.5 L563.8,601.0 L562.6,607.4 L561.2,613.5 L559.8,619.4 L558.2,625.1 L556.4,630.6 L554.4,635.8 L552.2,640.9 L549.8,645.8 L547.1,650.5 L544.0,654.9 L540.6,659.1 L536.8,663.1 L532.6,666.8 L527.8,670.2 L522.4,673.3 L516.4,676.0 L509.7,678.4 L502.1,680.2 L493.6,681.5 L484.1,682.0 L473.5,681.8 L461.5,680.6 L448.2,678.1 L433.3,674.1 L416.7,668.4 L398.2,660.4 L377.8,649.7 L355.4,635.9 L330.8,618.2 L304.1,596.0 L275.6,568.7 L245.4,535.6 L214.0,496.3 L182.2,450.9 L151.1,399.7 L122.0,343.9 L96.6,285.7 L76.6,228.0 L64.0,174.4 L60.4,128.8 L67.1,94.7 L84.4,74.4 L111.9,68.3 L148.4,75.4 L191.7,92.9 L239.5,117.7 L289.6,146.4 L339.6,176.5 L388.0,205.7 L433.5,233.1 L475.3,257.8 L513.1,279.9 L546.8,299.4 L576.5,316.5 L602.5,331.5 L625.1,344.8 L644.8,356.5 L661.8,367.0 L676.6,376.3 L689.6,384.7 L701.0,392.1 L711.1,398.8 L720.3,404.7 L728.7,409.9 L736.5,414.4 L743.8,418.1 L751.0,421.2 L757.9,423.6 L764.8,425.2 L771.7,426.0 L778.7,426.1 L785.7,425.4 L792.9,423.9 L800.2,421.6 L807.6,418.4 L815.0,414.4 L822.4,409.6 L829.8,403.9 L837.1,397.6 L844.1,390.6 L850.9,383.0 L857.1,375.0 L862.8,366.6 L867.8,358.1 L872.0,349.7 L875.3,341.4 L877.5,333.6 L878.6,326.4 L878.6,320.1 L877.3,314.6 L874.8,310.3 L871.2,307.2 L866.4,305.4 L860.7,304.7 L854.1,305.4 L846.8,307.2 L838.8,310.1 L830.5,314.0 L822.0,318.7 L813.4,324.2 L804.9,330.3 L796.7,336.9 L788.8,343.8 L781.3,351.0 L774.4,358.3 L768.2,365.7 L762.6,373.1 L757.7,380.4 L753.6,387.6 L750.2,394.6 L747.6,401.4 L745.8,407.9 L744.7,414.0 L744.3,419.8 L744.7,425.1 L745.9,430.0 L747.7,434.4 L750.3,438.2 L753.5,441.5 L757.4,444.1 L761.9,446.0 L767.1,447.2 L772.9,447.6 L779.2,447.1 L786.1,445.8 L793.6,443.5 L801.4,440.1 L809.7,435.8 L818.2,430.4 L827.0,424.0 L835.9,416.5 L844.8,408.0 L853.6,398.6 L862.0,388.5 L870.0,377.6 L877.3,366.3 L883.7,354.8 L889.1,343.3 L893.2,332.1 L895.9,321.6 L897.1,312.0 L896.7,303.6 L894.7,296.6 L890.9,291.3 L885.6,287.7 L878.8,285.8 L870.6,285.8 L861.3,287.4 L851.2,290.6 L840.3,295.2 L829.1,301.0 L817.7,307.8 L806.3,315.4 L795.3,323.6 L784.6,332.3 L774.6,341.3 L765.2,350.5 L756.7,359.7 L749.0,369.0 L742.2,378.1 L736.4,387.1 L731.5,395.8 L727.5,404.3 L724.4,412.5 L722.3,420.4 L721.0,427.9 L720.6,435.0 L721.0,441.6 L722.2,447.7 L724.3,453.4 L727.1,458.4 L730.6,462.8 L735.0,466.6 L740.0,469.6 L745.9,471.9 L752.4,473.3 L759.7,473.7 L767.6,473.2 L776.3,471.5 L785.6,468.7 L795.5,464.6 L806.0,459.2 L816.9,452.4 L828.2,444.1 L839.7,434.4 L851.4,423.3 L862.9,410.9 L874.2,397.2 L884.9,382.5 L894.7,367.0 L903.5,351.1 L910.8,335.2 L916.4,319.8 L920.1,305.2 L921.7,292.1 L920.9,280.8 L917.7,271.6 L912.1,265.0 L904.3,260.9 L894.4,259.4 L882.7,260.5 L869.5,263.9 L855.2,269.3 L840.2,276.5 L824.8,285.1 L809.4,294.8 L794.3,305.3" stroke="#1f958b"></path><path d="M801.8,300.0 L787.0,310.8 L772.9,322.1 L759.6,333.5 L747.3,345.1 L736.1,356.6 L726.1,368.0 L717.3,379.2 L709.7,390.2 L703.2,400.9 L697.9,411.2 L693.6,421.2 L690.3,430.8 L688.1,440.1 L686.8,449.0 L686.3,457.4 L686.8,465.4 L688.1,472.9 L690.1,479.9 L693.0,486.4 L696.6,492.4 L701.0,497.7 L706.2,502.3 L712.2,506.2 L719.0,509.3 L726.6,511.5 L735.0,512.8 L744.3,512.9 L754.4,511.9 L765.4,509.5 L777.3,505.6 L789.9,500.1 L803.4,492.9 L817.6,483.8 L832.4,472.6 L847.7,459.4 L863.2,444.1 L878.7,426.7 L894.0,407.4 L908.6,386.4 L922.1,364.2 L934.0,341.3 L944.0,318.4 L951.3,296.2 L955.8,275.7 L956.9,257.6 L954.5,242.7 L948.4,231.5 L938.8,224.4 L925.9,221.4 L910.1,222.4 L892.0,227.0 L872.0,234.7 L851.0,244.8 L829.4,256.8 L807.8,270.1 L786.8,284.3 L766.7,298.9 L747.8,313.7 L730.3,328.3 L714.4,342.7 L700.0,356.9 L687.3,370.6 L676.2,383.9 L666.5,396.8 L658.3,409.2 L651.3,421.3 L645.6,433.0 L640.9,444.2 L637.3,455.1 L634.5,465.6 L632.6,475.7 L631.4,485.4 L630.9,494.8 L631.1,503.9 L631.9,512.5 L633.2,520.9 L635.1,528.8 L637.5,536.4 L640.5,543.5 L644.0,550.3 L648.1,556.6 L652.8,562.5 L658.2,567.8 L664.2,572.7 L670.9,576.9 L678.4,580.4 L686.8,583.2 L696.0,585.1 L706.2,586.0 L717.5,585.8 L729.9,584.2 L743.4,581.2 L758.3,576.3 L774.4,569.5 L791.8,560.3 L810.5,548.5 L830.4,533.7 L851.5,515.7 L873.4,494.2 L895.9,469.0 L918.5,440.3 L940.7,408.2 L961.8,373.2 L980.8,336.4 L996.9,299.0 L1009.1,262.6 L1016.4,229.0 L1018.1,200.1 L1013.6,177.3 L1002.7,161.9 L985.8,154.3 L963.3,154.2 L936.2,160.9 L905.7,173.1 L873.0,189.4 L839.3,208.2 L805.9,228.5 L773.4,249.3 L742.7,269.8 L714.2,289.6 L688.1,308.6 L664.6,326.5 L643.6,343.4 L625.1,359.3 L608.8,374.3 L594.6,388.5 L582.3,402.0 L571.5,414.7 L562.2,426.9 L553.9,438.5 L546.7,449.6 L540.2,460.2 L534.2,470.3 L528.7,479.9 L523.5,489.1 L518.5,497.8 L513.5,506.1 L508.5,514.0 L503.3,521.3 L497.8,528.1 L492.1,534.5 L485.9,540.2 L479.3,545.4 L472.0,549.9 L464.2,553.6 L455.6,556.6 L446.3,558.6 L436.1,559.6 L425.0,559.4 L412.9,557.9 L399.8,554.9 L385.6,550.2 L370.3,543.5 L353.9,534.7 L336.4,523.4 L318.0,509.4 L298.7,492.6 L278.8,472.7 L258.7,449.8 L238.7,423.9 L219.3,395.4 L201.1,364.9 L185.0,333.0 L171.6,301.1 L161.8,270.2 L156.1,241.9 L155.4,217.6 L159.8,198.4 L169.6,185.2 L184.4,178.4 L203.9,177.8 L227.2,182.8 L253.5,192.6 L281.8,206.0 L310.9,221.9 L340.2,239.5 L368.7,257.8 L395.9,276.4 L421.3,294.6 L444.7,312.4 L466.0,329.4 L485.0,345.8 L501.9,361.4 L516.7,376.2 L529.7,390.4 L540.9,404.0 L550.6,417.1 L559.0,429.5 L566.2,441.5 L572.4,453.1 L577.7,464.2 L582.4,474.9 L586.5,485.2 L590.2,495.2 L593.5,504.8 L596.6,514.0 L599.5,523.0 L602.4,531.6 L605.2,539.8 L608.1,547.8 L611.0,555.4 L614.2,562.7 L617.5,569.7 L621.1,576.4 L625.0,582.7 L629.2,588.7 L633.9,594.3 L639.0,599.5 L644.7,604.2 L651.0,608.5 L658.0,612.2 L665.7,615.3 L674.3,617.7 L683.8,619.3 L694.3,620.0 L705.9,619.6 L718.7,617.9 L732.9,614.7 L748.5,609.6 L765.5,602.5 L784.1,592.9 L804.3,580.5 L826.0,564.8 L849.2,545.3 L873.6,521.8 L898.9,493.9 L924.8,461.5 L950.5,424.8 L975.3,384.2 L998.0,340.9 L1017.6,296.3 L1032.8,252.5 L1042.3,211.8 L1045.0,176.7 L1040.3,149.4 L1027.8,131.4 L1007.7,123.3 L980.9,124.7 L948.5,134.2 L912.2,150.2 L873.6,170.5 L834.1,193.4 L795.1,217.1 L757.7,240.7 L722.7,263.4 L690.4,284.7 L661.2,304.6 L635.0,323.0 L611.9,339.9 L591.5,355.6 L573.7,370.2 L558.2,383.7 L544.6,396.3 L532.7,408.1 L522.3,419.2 L513.0,429.6 L504.5,439.4 L496.8,448.5 L489.6,457.0 L482.7,465.0 L475.9,472.3 L469.2,479.0 L462.4,485.1 L455.4,490.5 L448.0,495.1 L440.3,498.9 L432.1,501.9 L423.3,503.9 L414.0,504.9 L404.0,504.8 L393.3,503.4 L381.9,500.6 L369.7,496.4 L356.9,490.6 L343.4,483.0 L329.4,473.5 L314.8,462.1 L300.0,448.8 L285.0,433.4 L270.2,416.2 L255.9,397.3 L242.3,376.9 L230.0,355.7 L219.4,334.0 L210.8,312.7 L204.8,292.3 L201.7,273.7 L201.9,257.7 L205.3,244.8 L212.2,235.4 L222.3,229.9 L235.4,228.2 L251.1,230.1 L268.8,235.2 L288.0,243.1 L308.1,253.2 L328.6,264.9 L348.9,277.8 L368.6,291.5 L387.4,305.5 L405.1,319.7 L421.4,333.8 L436.1,347.7 L449.4,361.3 L461.2,374.6 L471.4,387.4 L480.3,399.9 L487.8,412.0 L494.0,423.7 L499.1,435.0 L503.1,445.9 L506.2,456.5 L508.4,466.6 L509.7,476.4 L510.3,485.8 L510.1,494.8 L509.3,503.4 L507.8,511.7 L505.8,519.5 L503.1,526.9 L499.7,533.9 L495.8,540.5 L491.2,546.5 L486.0,552.0 L480.1,556.9 L473.4,561.2 L466.0,564.8 L457.7,567.6 L448.5,569.4 L438.4,570.3 L427.2,570.0 L415.0,568.3 L401.6,565.1 L387.1,560.1 L371.4,553.2 L354.5,543.9 L336.4,532.1 L317.3,517.5 L297.2,499.9 L276.5,479.0 L255.4,454.8 L234.3,427.5 L213.9,397.3 L194.8,364.8 L177.7,330.9 L163.6,296.8 L153.3,263.9 L147.5,233.9 L146.9,208.2 L151.9,188.3 L162.7,174.9 L178.9,168.4 L200.0,168.6 L225.2,174.8 L253.4,186.0 L283.5,200.8 L314.5,218.1 L345.4,236.9 L375.4,256.2 L403.8,275.5 L430.3,294.4 L454.5,312.6 L476.5,329.9" stroke="#21a685"></path><path d="M465.8,321.4 L486.6,338.3 L505.0,354.4 L521.3,369.7 L535.5,384.3 L547.9,398.1 L558.6,411.3 L567.9,424.0 L575.9,436.1 L582.9,447.7 L589.1,458.8 L594.5,469.5 L599.4,479.8 L603.8,489.7 L608.0,499.2 L611.9,508.3 L615.7,517.0 L619.5,525.4 L623.4,533.4 L627.4,541.0 L631.6,548.2 L636.1,555.0 L641.0,561.4 L646.2,567.3 L651.9,572.8 L658.2,577.7 L665.1,582.1 L672.7,585.8 L681.0,588.7 L690.2,590.9 L700.3,592.1 L711.5,592.2 L723.7,591.0 L737.1,588.4 L751.7,584.1 L767.7,577.8 L784.9,569.3 L803.6,558.2 L823.5,544.2 L844.7,526.9 L866.8,506.0 L889.8,481.5 L913.0,453.1 L936.1,421.1 L958.2,385.9 L978.6,348.4 L996.3,309.7 L1010.3,271.5 L1019.6,235.6 L1023.2,203.9 L1020.6,178.3 L1011.4,160.0 L995.7,149.9 L974.0,147.8 L947.2,153.1 L916.5,164.5 L883.3,180.4 L848.7,199.4 L814.0,220.1 L780.2,241.3 L748.1,262.4 L718.1,282.9 L690.7,302.3 L665.9,320.7 L643.8,338.0 L624.2,354.2 L606.9,369.5 L591.9,383.8 L578.8,397.4 L567.4,410.2 L557.4,422.4 L548.6,434.1 L540.9,445.1 L533.9,455.6 L527.6,465.6 L521.7,475.2 L516.1,484.2 L510.6,492.8 L505.3,500.9 L499.8,508.4 L494.2,515.5 L488.3,522.0 L482.1,528.0 L475.4,533.3 L468.2,537.9 L460.4,541.8 L452.0,544.9 L442.9,547.1 L432.9,548.2 L422.0,548.2 L410.3,546.9 L397.6,544.1 L383.8,539.6 L369.0,533.3 L353.3,524.9 L336.5,514.2 L318.9,500.9 L300.6,485.0 L281.7,466.3 L262.6,444.8 L243.7,420.6 L225.4,394.0 L208.4,365.5 L193.2,335.9 L180.5,306.1 L171.1,277.4 L165.7,250.9 L164.6,227.9 L168.4,209.5 L177.0,196.6 L190.4,189.3 L208.1,187.8 L229.4,191.6 L253.6,199.9 L279.8,211.7 L307.0,226.2 L334.4,242.4 L361.4,259.6 L387.2,277.2 L411.5,294.7 L434.0,311.9 L454.4,328.6 L472.9,344.6 L489.3,360.0 L503.7,374.8 L516.3,389.0 L527.2,402.5 L536.7,415.6 L544.7,428.1 L551.6,440.2 L557.4,451.8 L562.4,463.1 L566.6,473.9 L570.2,484.4 L573.2,494.5 L575.8,504.3 L578.1,513.7 L580.0,522.9 L581.8,531.7 L583.4,540.3 L584.9,548.6 L586.4,556.6 L587.8,564.3 L589.2,571.8 L590.6,579.1 L592.2,586.1 L593.8,592.8 L595.5,599.3 L597.4,605.6 L599.4,611.7 L601.7,617.5 L604.2,623.0 L606.9,628.4 L610.0,633.5 L613.4,638.3 L617.2,642.9 L621.5,647.2 L626.2,651.2 L631.5,654.8 L637.4,658.1 L644.1,660.9 L651.5,663.2 L659.8,665.0 L669.1,666.0 L679.4,666.3 L691.0,665.5 L703.9,663.6 L718.3,660.2 L734.3,655.1 L752.0,647.9 L771.5,638.2 L793.0,625.5 L816.4,609.2 L841.8,588.8 L869.0,563.6 L897.7,533.1 L927.5,497.0 L957.8,455.1 L987.6,407.8 L1015.7,356.1 L1040.7,301.7 L1060.8,247.1 L1074.5,195.6 L1080.0,150.6 L1076.2,115.4 L1062.6,92.4 L1039.3,82.5 L1007.3,85.0 L968.3,98.2 L924.3,119.2 L877.5,145.1 L830.0,173.1 L783.5,201.3 L739.2,228.3 L698.2,253.4 L660.8,276.0 L627.2,296.4 L597.4,314.6 L571.2,330.7 L548.3,345.2 L528.4,358.2 L511.1,369.9 L496.0,380.5 L482.8,390.1 L471.2,398.8 L460.8,406.7 L451.4,413.9 L442.8,420.3 L434.8,426.0 L427.1,431.0 L419.7,435.3 L412.4,438.8 L405.0,441.5 L397.6,443.4 L390.0,444.5 L382.2,444.7 L374.1,444.0 L365.8,442.3 L357.3,439.6 L348.4,435.8 L339.4,431.0 L330.3,425.1 L321.1,418.2 L311.9,410.2 L302.9,401.3 L294.2,391.5 L285.9,381.0 L278.3,370.0 L271.5,358.7 L265.7,347.3 L261.1,336.2 L257.8,325.5 L256.0,315.7 L255.8,306.9 L257.2,299.5 L260.3,293.6 L265.0,289.4 L271.2,287.0 L278.8,286.3 L287.6,287.3 L297.3,289.9 L307.8,293.9 L318.9,299.2 L330.1,305.6 L341.4,312.9 L352.5,320.9 L363.2,329.3 L373.4,338.2 L382.9,347.2 L391.7,356.4 L399.6,365.6 L406.7,374.7 L412.8,383.7 L418.0,392.5 L422.3,401.0 L425.7,409.3 L428.1,417.2 L429.7,424.8 L430.4,432.0 L430.3,438.8 L429.4,445.0 L427.6,450.8 L425.1,456.0 L421.8,460.6 L417.7,464.6 L412.9,467.8 L407.4,470.3 L401.1,472.0 L394.1,472.7 L386.4,472.5 L378.0,471.2 L369.0,468.7 L359.3,465.1 L349.1,460.1 L338.4,453.8 L327.3,446.0 L315.9,436.9 L304.3,426.3 L292.9,414.4 L281.6,401.2 L270.8,386.9 L260.8,371.8 L251.7,356.2 L244.0,340.4 L237.9,324.9 L233.6,310.2 L231.4,296.7 L231.4,284.9 L233.8,275.1 L238.6,267.7 L245.7,262.9 L254.8,260.6 L265.9,260.8 L278.5,263.5 L292.3,268.2 L307.0,274.8 L322.2,282.9 L337.4,292.2 L352.5,302.4 L367.1,313.2 L381.0,324.4 L394.0,335.8 L405.9,347.3 L416.8,358.7 L426.5,370.0 L435.1,381.1 L442.4,392.0 L448.7,402.5 L453.8,412.7 L457.8,422.6 L460.8,432.1 L462.9,441.3 L464.0,450.0 L464.2,458.3 L463.6,466.1 L462.2,473.5 L459.9,480.4 L456.9,486.7 L453.1,492.5 L448.5,497.6 L443.1,502.0 L436.9,505.7 L430.0,508.5 L422.2,510.5 L413.6,511.4 L404.1,511.2 L393.8,509.8 L382.6,507.0 L370.6,502.7 L357.8,496.8 L344.2,489.0 L330.0,479.4 L315.1,467.8 L299.9,454.0 L284.5,438.2 L269.2,420.4 L254.2,400.8 L240.1,379.7 L227.1,357.5 L215.9,334.8 L206.7,312.3 L200.3,290.8 L196.8,271.2 L196.7,254.2 L200.1,240.4 L207.1,230.5 L217.6,224.6 L231.2,222.8 L247.5,224.8 L266.0,230.2 L286.1,238.5 L307.1,249.0 L328.5,261.3 L349.7,274.8 L370.3,288.9 L389.9,303.5 L408.2,318.1 L425.1,332.6 L440.4,346.9 L454.2,360.8 L466.4,374.3 L477.0,387.5 L486.2,400.2 L494.0,412.5" stroke="#32b67a"></path><path d="M490.2,406.4 L497.4,418.5 L503.3,430.2 L508.2,441.5 L512.0,452.4 L514.8,462.9 L516.8,473.0 L518.1,482.8 L518.6,492.3 L518.5,501.3 L517.8,510.0 L516.4,518.3 L514.5,526.3 L512.1,533.8 L509.1,541.0 L505.5,547.8 L501.3,554.0 L496.5,559.9 L491.1,565.2 L484.9,569.9 L478.1,574.0 L470.4,577.5 L461.9,580.1 L452.5,581.8 L442.2,582.5 L430.7,582.1 L418.2,580.2 L404.4,576.8 L389.4,571.6 L373.2,564.4 L355.6,554.7 L336.8,542.4 L316.9,527.1 L295.9,508.6 L274.1,486.6 L251.8,461.0 L229.6,431.9 L207.9,399.7 L187.6,364.9 L169.5,328.5 L154.5,291.9 L143.5,256.7 L137.5,224.6 L137.1,197.4 L142.9,176.5 L154.8,162.9 L172.6,156.9 L195.7,158.2 L223.0,165.8 L253.5,178.6 L285.9,195.1 L319.0,213.9 L351.7,234.0 L383.4,254.5 L413.2,274.6 L440.9,294.1 L466.1,312.7 L488.8,330.3 L509.0,347.0 L526.9,362.7 L542.5,377.6 L556.1,391.6 L568.0,405.0 L578.3,417.7 L587.3,429.8 L595.2,441.4 L602.2,452.5 L608.4,463.1 L614.1,473.2 L619.3,482.9 L624.3,492.1 L629.1,500.9 L633.8,509.3 L638.6,517.2 L643.6,524.7 L648.7,531.7 L654.2,538.2 L660.1,544.2 L666.4,549.6 L673.3,554.4 L680.8,558.5 L688.9,561.9 L697.9,564.4 L707.6,565.9 L718.3,566.4 L730.0,565.6 L742.7,563.4 L756.5,559.6 L771.4,553.9 L787.5,546.2 L804.7,536.1 L823.1,523.4 L842.3,507.8 L862.4,489.2 L883.1,467.4 L903.9,442.4 L924.4,414.4 L944.0,383.8 L962.0,351.3 L977.6,317.9 L990.1,284.9 L998.5,253.7 L1002.2,225.9 L1000.7,202.8 L993.6,185.7 L980.9,175.1 L963.2,171.2 L940.9,173.6 L915.0,181.5 L886.6,193.8 L856.7,209.3 L826.3,226.8 L796.2,245.5 L767.3,264.6 L740.1,283.5 L714.8,301.9 L691.8,319.7 L671.0,336.6 L652.6,352.7 L636.3,368.1 L622.0,382.7 L609.6,396.6 L598.8,409.9 L589.5,422.7 L581.4,434.9 L574.5,446.6 L568.4,457.9 L563.0,468.7 L558.3,479.1 L554.0,489.1 L550.1,498.8 L546.4,508.0 L542.9,517.0 L539.4,525.5 L535.9,533.7 L532.3,541.6 L528.6,549.1 L524.6,556.2 L520.4,562.9 L515.8,569.3 L510.8,575.2 L505.4,580.6 L499.4,585.6 L492.8,590.0 L485.6,593.9 L477.5,597.1 L468.7,599.4 L458.9,601.0 L448.2,601.5 L436.3,600.8 L423.3,598.8 L409.0,595.1 L393.3,589.6 L376.3,581.9 L357.9,571.8 L338.0,558.7 L316.8,542.5 L294.4,522.6 L271.1,499.0 L247.1,471.3 L223.0,439.6 L199.4,404.3 L177.2,366.0 L157.3,325.8 L140.8,285.2 L128.7,246.1 L122.3,210.7 L122.1,180.9 L128.9,158.6 L142.6,144.6 L163.0,139.4 L189.1,142.4 L219.8,152.3 L253.8,167.6 L289.6,186.7 L325.9,207.8 L361.6,229.9 L395.7,251.9 L427.8,273.2 L457.2,293.4 L483.9,312.5 L507.8,330.3 L528.9,347.0 L547.5,362.6 L563.8,377.2 L578.1,390.9 L590.4,403.8 L601.3,416.0 L610.8,427.6 L619.3,438.5 L626.8,448.9 L633.8,458.8 L640.2,468.1 L646.3,476.9 L652.3,485.2 L658.2,493.0 L664.2,500.2 L670.3,506.8 L676.7,512.8 L683.6,518.2 L690.8,522.8 L698.6,526.7 L707.0,529.7 L716.1,531.9 L725.9,532.9 L736.5,532.8 L748.0,531.4 L760.4,528.6 L773.7,524.1 L787.8,517.9 L802.9,509.6 L818.8,499.2 L835.4,486.4 L852.6,471.2 L870.2,453.5 L887.8,433.4 L905.1,410.9 L921.7,386.4 L937.0,360.4 L950.5,333.6 L961.5,306.9 L969.5,281.2 L973.9,257.8 L974.3,237.5 L970.4,221.3 L962.2,209.8 L949.8,203.4 L933.6,202.0 L914.2,205.2 L892.3,212.4 L868.5,222.9 L843.8,235.9 L818.9,250.6 L794.3,266.3 L770.7,282.5 L748.4,298.9 L727.6,315.1 L708.7,331.0 L691.6,346.4 L676.3,361.2 L662.8,375.6 L651.1,389.4 L640.9,402.7 L632.2,415.6 L624.9,427.9 L618.7,439.9 L613.5,451.4 L609.3,462.5 L605.9,473.3 L603.2,483.7 L601.1,493.8 L599.5,503.5 L598.4,512.9 L597.8,522.0 L597.4,530.8 L597.5,539.3 L597.8,547.5 L598.4,555.5 L599.3,563.2 L600.5,570.6 L601.9,577.7 L603.6,584.6 L605.6,591.2 L607.8,597.6 L610.4,603.7 L613.3,609.5 L616.6,615.0 L620.3,620.3 L624.4,625.2 L629.0,629.8 L634.2,634.0 L640.0,637.9 L646.4,641.3 L653.6,644.1 L661.7,646.4 L670.7,648.0 L680.7,648.8 L691.8,648.6 L704.2,647.3 L718.0,644.6 L733.3,640.2 L750.1,633.9 L768.7,625.2 L789.0,613.8 L811.2,599.1 L835.1,580.6 L860.7,557.7 L887.8,530.1 L915.9,497.3 L944.5,459.2 L972.8,416.1 L999.8,368.8 L1024.1,318.6 L1044.3,267.7 L1058.9,218.9 L1066.3,175.0 L1065.5,139.1 L1055.7,113.7 L1036.9,99.9 L1009.8,97.8 L975.6,106.1 L936.0,122.7 L893.1,144.9 L848.7,170.3 L804.6,196.9 L762.0,223.1 L722.0,248.0 L685.2,271.0 L651.9,292.1 L622.1,311.1 L595.8,328.4 L572.7,344.0 L552.5,358.2 L534.9,371.2 L519.5,383.0 L506.1,393.9 L494.3,404.0 L483.8,413.2 L474.3,421.7 L465.7,429.5 L457.6,436.6 L449.9,443.0 L442.5,448.7 L435.1,453.7 L427.7,457.9 L420.2,461.3 L412.4,463.9 L404.3,465.6 L395.9,466.3 L387.0,466.0 L377.8,464.6 L368.1,462.1 L358.0,458.3 L347.5,453.3 L336.6,446.9 L325.5,439.1 L314.3,430.0 L303.0,419.6 L291.9,407.9 L281.1,395.0 L270.9,381.2 L261.5,366.8 L253.2,351.9 L246.3,337.0 L240.9,322.6 L237.4,308.9 L235.8,296.6 L236.5,285.9 L239.4,277.2 L244.4,270.8 L251.6,266.8 L260.8,265.2 L271.7,265.9 L283.9,268.9 L297.3,273.8 L311.3,280.3 L325.8,288.3 L340.3,297.3 L354.5,307.2 L368.3,317.6 L381.4,328.4 L393.6,339.4 L404.8,350.5 L415.0,361.5" stroke="#52c569"></path><path d="M410.0,356.0 L419.7,367.0 L428.2,377.8 L435.5,388.4 L441.8,398.7 L447.0,408.7 L451.1,418.4 L454.2,427.8 L456.3,436.7 L457.5,445.3 L457.8,453.4 L457.3,461.0 L455.9,468.2 L453.7,474.9 L450.7,481.0 L446.9,486.6 L442.3,491.4 L437.0,495.6 L430.9,499.0 L423.9,501.6 L416.2,503.3 L407.6,503.9 L398.3,503.4 L388.1,501.7 L377.1,498.6 L365.2,494.0 L352.7,487.8 L339.5,479.8 L325.6,470.0 L311.3,458.3 L296.7,444.7 L282.0,429.1 L267.6,411.7 L253.6,392.7 L240.5,372.4 L228.7,351.4 L218.7,330.1 L210.8,309.2 L205.5,289.4 L203.1,271.6 L203.9,256.4 L208.0,244.3 L215.4,235.8 L226.0,231.1 L239.4,230.1 L255.2,232.6 L273.0,238.2 L292.1,246.3 L312.0,256.6 L332.2,268.4 L352.2,281.3 L371.5,294.9 L389.9,308.8 L407.0,322.8 L422.8,336.7 L437.2,350.5 L450.0,363.9 L461.3,377.0 L471.2,389.7 L479.7,402.0 L486.9,414.0 L492.8,425.5 L497.6,436.7 L501.4,447.5 L504.2,457.9 L506.1,467.9 L507.2,477.5 L507.5,486.8 L507.1,495.6 L506.1,504.1 L504.3,512.2 L502.0,519.8 L499.0,527.1 L495.4,533.8 L491.2,540.1 L486.3,545.9 L480.7,551.1 L474.3,555.6 L467.2,559.5 L459.3,562.6 L450.6,564.9 L440.9,566.2 L430.2,566.3 L418.5,565.2 L405.6,562.7 L391.7,558.4 L376.6,552.3 L360.3,544.0 L342.9,533.4 L324.4,520.0 L304.9,503.8 L284.7,484.4 L264.1,461.9 L243.3,436.2 L223.0,407.6 L203.7,376.5 L186.2,343.7 L171.2,310.3 L159.6,277.6 L152.2,247.1 L149.7,220.3 L152.5,198.5 L160.9,182.8 L174.7,173.8 L193.5,171.4 L216.7,175.1 L243.2,184.1 L272.1,197.2 L302.2,213.2 L332.5,231.1 L362.3,249.9 L390.9,269.0 L417.7,287.8 L442.5,306.1 L465.0,323.6 L485.2,340.4 L503.1,356.3 L518.9,371.5 L532.8,385.9 L544.8,399.7 L555.2,412.9 L564.2,425.5 L572.0,437.6 L578.7,449.2 L584.6,460.4 L589.8,471.1 L594.4,481.4 L598.6,491.4 L602.5,500.9 L606.1,510.1 L609.6,519.0 L613.0,527.5 L616.5,535.6 L620.1,543.4 L623.9,550.8 L627.9,557.8 L632.2,564.5 L636.8,570.7 L641.9,576.6 L647.4,581.9 L653.5,586.8 L660.2,591.2 L667.6,594.9 L675.7,597.9 L684.7,600.2 L694.7,601.5 L705.6,601.8 L717.7,600.9 L730.9,598.6 L745.5,594.7 L761.4,588.8 L778.6,580.7 L797.3,570.0 L817.5,556.5 L838.9,539.6 L861.5,519.1 L885.1,494.7 L909.1,466.3 L933.2,433.9 L956.7,397.9 L978.6,359.1 L998.0,318.6 L1013.9,278.1 L1025.0,239.4 L1030.5,204.8 L1029.4,176.2 L1021.4,155.2 L1006.4,142.8 L985.0,139.0 L957.9,143.3 L926.5,154.4 L892.0,170.5 L856.0,190.1 L819.6,211.5 L784.1,233.7 L750.2,255.6 L718.6,276.7 L689.6,296.8 L663.4,315.7 L639.9,333.3 L619.2,349.7 L601.0,365.1 L585.1,379.6 L571.2,393.1 L559.1,405.9 L548.5,418.0 L539.1,429.5 L530.8,440.3 L523.4,450.6 L516.5,460.3 L510.1,469.6 L504.0,478.3 L498.1,486.4 L492.2,494.0 L486.1,501.1 L479.9,507.6 L473.4,513.5 L466.5,518.7 L459.1,523.2 L451.2,526.9 L442.6,529.7 L433.4,531.6 L423.4,532.4 L412.6,532.0 L400.9,530.3 L388.4,527.1 L374.9,522.3 L360.6,515.6 L345.3,506.9 L329.3,495.9 L312.6,482.7 L295.3,466.9 L277.8,448.7 L260.3,428.0 L243.1,405.1 L226.9,380.3 L212.0,354.2 L199.1,327.5 L188.8,301.0 L181.6,275.9 L178.1,253.2 L178.7,233.8 L183.5,218.8 L192.7,208.5 L205.9,203.2 L222.8,202.9 L242.8,207.0 L265.1,215.0 L289.0,226.1 L313.7,239.4 L338.6,254.4 L362.9,270.2 L386.2,286.4 L408.1,302.8 L428.4,318.9 L446.8,334.6 L463.5,349.8 L478.3,364.6 L491.3,378.8 L502.6,392.5 L512.4,405.7 L520.8,418.4 L527.9,430.6 L533.8,442.5 L538.7,453.9 L542.7,464.9 L545.9,475.6 L548.5,485.9 L550.4,495.9 L551.8,505.6 L552.7,514.9 L553.3,523.9 L553.4,532.6 L553.3,541.1 L552.8,549.2 L552.0,557.1 L551.0,564.7 L549.7,572.0 L548.1,579.1 L546.2,585.9 L544.0,592.4 L541.5,598.7 L538.7,604.7 L535.6,610.4 L532.0,615.8 L528.0,620.9 L523.5,625.6 L518.4,630.0 L512.8,634.0 L506.5,637.6 L499.5,640.7 L491.7,643.2 L483.0,645.0 L473.2,646.0 L462.4,646.1 L450.3,645.2 L436.9,642.9 L422.1,639.0 L405.7,633.2 L387.6,625.3 L367.8,614.6 L346.3,600.9 L322.9,583.4 L297.9,561.9 L271.3,535.7 L243.6,504.4 L215.3,468.0 L187.1,426.5 L160.0,380.6 L135.1,331.6 L114.0,281.2 L98.0,232.1 L88.7,187.2 L87.3,149.5 L94.7,121.4 L111.0,104.7 L135.8,99.6 L167.9,105.1 L205.8,119.5 L247.6,140.1 L291.3,164.6 L335.2,190.8 L377.9,216.9 L418.3,242.1 L455.6,265.5 L489.6,287.1 L520.1,306.7 L547.2,324.4 L571.0,340.5 L591.8,355.2 L610.0,368.5 L625.8,380.8 L639.6,392.1 L651.8,402.5 L662.5,412.0 L672.2,420.9 L681.0,429.0 L689.2,436.5 L696.9,443.2 L704.4,449.3 L711.7,454.6 L719.1,459.2 L726.6,463.1 L734.3,466.1 L742.3,468.2 L750.6,469.4 L759.4,469.6 L768.6,468.7 L778.2,466.7 L788.3,463.4 L798.9,458.9 L809.8,453.0 L821.1,445.7 L832.6,437.0 L844.2,426.9 L855.7,415.4 L867.0,402.7 L877.9,388.9 L888.0,374.2 L897.1,358.9 L905.1,343.4 L911.4,328.2 L916.0,313.6 L918.6,300.1 L919.0,288.1 L917.1,278.1 L912.9,270.4 L906.4,265.1 L897.8,262.4 L887.3,262.1 L875.2,264.2 L861.8,268.5 L847.5,274.6 L832.7,282.3 L817.7,291.2 L802.8,301.1 L788.3,311.6 L774.5,322.6 L761.5,333.8 L749.5,345.2 L738.5,356.5 L728.7,367.7 L720.1,378.8 L712.5,389.5" stroke="#77d153"></path><path d="M716.2,384.2 L709.2,394.8 L703.4,405.2 L698.7,415.2 L695.0,424.9 L692.3,434.2 L690.6,443.2 L689.8,451.7 L689.9,459.7 L690.8,467.3 L692.6,474.5 L695.1,481.1 L698.4,487.1 L702.6,492.5 L707.4,497.3 L713.1,501.4 L719.6,504.7 L726.9,507.1 L734.9,508.5 L743.9,508.9 L753.6,508.2 L764.2,506.1 L775.7,502.7 L787.9,497.7 L801.0,491.0 L814.7,482.5 L829.1,472.0 L843.9,459.5 L859.0,445.0 L874.2,428.5 L889.1,410.1 L903.5,390.1 L916.8,368.8 L928.8,346.7 L938.9,324.5 L946.6,302.9 L951.6,282.6 L953.4,264.5 L951.9,249.3 L946.8,237.5 L938.4,229.6 L926.6,225.7 L912.0,225.6 L895.0,229.1 L876.0,235.7 L855.9,244.9 L835.0,256.1 L814.0,268.7 L793.4,282.3 L773.6,296.5 L754.9,310.9 L737.5,325.3 L721.5,339.5 L707.1,353.5 L694.3,367.1 L683.0,380.3 L673.2,393.2 L664.8,405.6 L657.7,417.6 L651.8,429.3 L647.0,440.5 L643.3,451.3 L640.5,461.8 L638.6,471.9 L637.4,481.6 L637.0,491.0 L637.2,500.0 L638.1,508.6 L639.6,516.8 L641.7,524.6 L644.4,532.1 L647.7,539.1 L651.5,545.6 L656.0,551.7 L661.1,557.3 L666.9,562.4 L673.4,566.8 L680.7,570.6 L688.8,573.6 L697.7,575.7 L707.7,576.8 L718.6,576.9 L730.6,575.6 L743.8,572.9 L758.1,568.5 L773.7,562.1 L790.5,553.5 L808.5,542.4 L827.7,528.5 L848.0,511.5 L869.1,491.2 L890.7,467.5 L912.5,440.4 L933.9,410.1 L954.2,377.1 L972.7,342.3 L988.5,306.8 L1000.7,272.0 L1008.4,239.5 L1010.9,211.2 L1007.6,188.4 L998.4,172.3 L983.2,163.5 L962.8,161.8 L937.8,166.7 L909.3,177.1 L878.5,191.6 L846.6,209.0 L814.5,228.2 L783.1,248.1 L753.2,268.0 L725.3,287.4 L699.7,306.1 L676.4,324.0 L655.6,340.9 L637.2,357.0 L621.0,372.1 L606.8,386.6 L594.5,400.2 L583.8,413.3 L574.5,425.7 L566.4,437.6 L559.3,449.0 L553.1,459.9 L547.4,470.4 L542.3,480.4 L537.6,490.0 L533.1,499.2 L528.7,508.0 L524.3,516.4 L519.9,524.4 L515.4,531.9 L510.6,539.0 L505.5,545.7 L500.1,551.9 L494.2,557.5 L487.8,562.6 L480.8,567.1 L473.1,570.9 L464.7,573.9 L455.5,576.1 L445.3,577.3 L434.3,577.4 L422.1,576.1 L408.9,573.5 L394.5,569.1 L378.8,562.7 L362.0,554.1 L343.9,543.1 L324.6,529.2 L304.3,512.2 L283.2,491.9 L261.5,468.2 L239.6,441.1 L218.2,410.8 L197.7,377.7 L179.1,342.8 L163.2,307.1 L150.9,272.2 L143.1,239.6 L140.5,211.1 L143.8,188.1 L153.0,171.9 L168.1,163.0 L188.5,161.3 L213.6,166.1 L242.1,176.5 L273.0,191.1 L305.0,208.5 L337.2,227.7 L368.7,247.6 L398.7,267.6 L426.7,287.1 L452.4,305.9 L475.7,323.7 L496.6,340.7 L515.1,356.7 L531.4,371.9 L545.6,386.3 L557.9,400.0 L568.7,413.1 L578.0,425.5 L586.1,437.4 L593.3,448.8 L599.6,459.7 L605.2,470.2 L610.4,480.2 L615.2,489.8 L619.7,499.0 L624.1,507.7 L628.5,516.1 L633.0,524.0 L637.6,531.5 L642.4,538.6 L647.6,545.2 L653.1,551.4 L659.1,557.0 L665.6,562.0 L672.7,566.4 L680.4,570.1 L688.9,573.0 L698.3,575.1 L708.5,576.1 L719.7,576.0 L732.0,574.6 L745.4,571.7 L759.9,567.1 L775.7,560.5 L792.7,551.6 L810.9,540.1 L830.2,525.9 L850.6,508.5 L871.7,487.9 L893.4,463.8 L915.1,436.3 L936.3,405.7 L956.4,372.6 L974.5,337.7 L989.9,302.3 L1001.5,267.8 L1008.5,236.0 L1010.3,208.4 L1006.2,186.5 L996.3,171.4 L980.5,163.5 L959.5,162.7 L934.1,168.3 L905.4,179.2 L874.5,194.1 L842.5,211.7 L810.6,230.9 L779.5,250.8 L749.9,270.6 L722.4,290.0 L697.1,308.5 L674.2,326.3 L653.7,343.1 L635.6,359.0 L619.7,374.1 L605.9,388.4 L593.8,402.0 L583.3,414.9 L574.2,427.3 L566.3,439.2 L559.3,450.5 L553.1,461.4 L547.6,471.8 L542.6,481.8 L537.9,491.4 L533.5,500.6 L529.1,509.3 L524.8,517.7 L520.5,525.6 L516.0,533.2 L511.2,540.3 L506.2,546.9 L500.8,553.1 L494.9,558.7 L488.5,563.8 L481.5,568.3 L473.9,572.1 L465.5,575.2 L456.3,577.4 L446.2,578.6 L435.2,578.7 L423.1,577.6 L409.8,574.9 L395.4,570.6 L379.8,564.3 L362.9,555.8 L344.8,544.8 L325.5,531.0 L305.2,514.1 L283.9,493.8 L262.1,470.2 L240.2,443.0 L218.5,412.6 L197.9,379.4 L179.1,344.3 L162.9,308.4 L150.4,273.1 L142.3,240.1 L139.5,211.2 L142.4,187.8 L151.5,171.2 L166.5,162.0 L186.9,160.0 L212.0,164.7 L240.6,175.0 L271.6,189.6 L303.9,207.1 L336.4,226.4 L368.0,246.5 L398.3,266.5 L426.5,286.1 L452.5,305.0 L476.0,323.0 L497.1,340.0 L515.7,356.1 L532.1,371.3 L546.5,385.7 L559.0,399.4 L569.8,412.5 L579.3,424.9 L587.5,436.8 L594.7,448.2 L601.1,459.1 L606.8,469.5 L612.1,479.5 L616.9,489.1 L621.6,498.2 L626.1,506.9 L630.6,515.3 L635.1,523.1 L639.9,530.6 L644.8,537.6 L650.1,544.1 L655.8,550.1 L661.9,555.6 L668.6,560.5 L675.9,564.7 L683.9,568.2 L692.6,570.9 L702.2,572.7 L712.7,573.5 L724.2,573.0 L736.7,571.2 L750.4,567.8 L765.2,562.7 L781.2,555.4 L798.5,545.9 L816.9,533.7 L836.3,518.7 L856.8,500.5 L877.9,479.1 L899.3,454.2 L920.7,426.2 L941.3,395.2 L960.6,361.9 L977.8,327.3 L991.8,292.5 L1002.0,259.2 L1007.4,229.0 L1007.5,203.3 L1001.8,183.7 L990.2,170.8 L973.1,165.0 L951.1,166.1 L925.0,173.2 L896.0,185.1 L865.1,200.6 L833.5,218.5 L802.2,237.7 L771.9,257.4 L743.2,276.9 L716.6,295.9 L692.3,314.1 L670.3,331.5 L650.8,348.0 L633.5,363.6 L618.3,378.5 L605.1,392.6 L593.6,406.0 L583.7,418.8" stroke="#a5db36"></path><path d="M588.5,412.5 L579.2,425.0 L571.1,437.0 L564.1,448.5 L557.9,459.6 L552.4,470.1 L547.4,480.3 L542.8,490.1 L538.5,499.4 L534.4,508.4 L530.3,516.9 L526.2,525.1 L522.0,532.9 L517.6,540.2 L512.9,547.2 L507.9,553.7 L502.6,559.7 L496.7,565.3 L490.3,570.2 L483.4,574.6 L475.7,578.3 L467.3,581.3 L458.0,583.4 L447.8,584.6 L436.7,584.6 L424.4,583.3 L411.0,580.6 L396.4,576.1 L380.5,569.7 L363.4,561.0 L345.0,549.8 L325.3,535.6 L304.5,518.3 L282.8,497.5 L260.5,473.2 L237.9,445.2 L215.7,413.9 L194.5,379.6 L175.2,343.3 L158.6,306.2 L145.7,269.7 L137.5,235.7 L134.7,205.9 L138.0,182.1 L147.6,165.3 L163.3,156.3 L184.7,154.8 L210.8,160.2 L240.6,171.3 L272.7,186.8 L306.1,205.1 L339.5,225.1 L372.0,245.7 L402.9,266.2 L431.7,286.1 L458.2,305.2 L482.1,323.3 L503.4,340.3 L522.3,356.4 L538.9,371.6 L553.4,386.0 L566.1,399.6 L577.0,412.5 L586.6,424.8 L595.0,436.6 L602.4,447.8 L609.0,458.5 L615.0,468.7 L620.5,478.5 L625.6,487.8 L630.6,496.7 L635.5,505.1 L640.5,513.1 L645.5,520.6 L650.8,527.6 L656.4,534.2 L662.3,540.2 L668.7,545.6 L675.7,550.3 L683.2,554.4 L691.5,557.7 L700.5,560.1 L710.3,561.6 L721.0,562.0 L732.7,561.1 L745.4,558.8 L759.2,554.8 L774.1,549.0 L790.1,541.1 L807.2,530.9 L825.4,518.0 L844.5,502.4 L864.3,483.7 L884.6,462.0 L904.9,437.1 L924.9,409.5 L943.9,379.4 L961.3,347.6 L976.2,315.0 L987.9,283.0 L995.7,253.0 L998.7,226.3 L996.6,204.4 L989.2,188.2 L976.3,178.5 L958.6,175.2 L936.5,177.9 L911.1,185.9 L883.2,198.1 L853.9,213.3 L824.2,230.5 L795.0,248.8 L766.8,267.5 L740.2,286.1 L715.7,304.2 L693.2,321.7 L673.1,338.5 L655.1,354.4 L639.2,369.7 L625.3,384.2 L613.3,398.0 L602.8,411.3 L593.8,424.0 L586.0,436.2 L579.3,447.9 L573.5,459.2 L568.4,470.1 L564.0,480.5 L560.0,490.6 L556.4,500.3 L553.0,509.7 L549.8,518.7 L546.7,527.3 L543.7,535.7 L540.6,543.7 L537.4,551.4 L534.0,558.7 L530.4,565.7 L526.5,572.4 L522.3,578.7 L517.8,584.6 L512.7,590.1 L507.2,595.1 L501.1,599.7 L494.3,603.7 L486.9,607.2 L478.6,610.0 L469.4,612.0 L459.3,613.0 L448.1,613.1 L435.8,611.9 L422.2,609.3 L407.2,605.0 L390.8,598.7 L373.0,590.1 L353.6,578.8 L332.8,564.4 L310.5,546.6 L286.9,524.9 L262.3,499.0 L237.2,468.9 L212.0,434.5 L187.6,396.2 L164.7,355.0 L144.6,312.0 L128.4,269.2 L117.3,228.6 L112.3,192.6 L114.4,163.4 L123.9,142.6 L140.9,131.2 L164.6,129.1 L194.1,135.5 L228.1,148.7 L264.9,166.9 L303.1,188.2 L341.2,211.0 L378.3,234.2 L413.3,256.8 L445.8,278.4 L475.5,298.6 L502.2,317.4 L525.9,334.9 L546.9,351.1 L565.2,366.1 L581.3,380.2 L595.3,393.3 L607.5,405.6 L618.2,417.2 L627.7,428.2 L636.2,438.5 L644.0,448.2 L651.1,457.3 L657.9,465.8 L664.5,473.8 L670.9,481.2 L677.4,488.0 L684.0,494.1 L690.9,499.6 L698.2,504.3 L705.9,508.3 L714.1,511.4 L722.9,513.6 L732.4,514.8 L742.6,514.8 L753.5,513.6 L765.1,511.0 L777.6,506.9 L790.8,501.1 L804.8,493.4 L819.5,483.9 L834.7,472.2 L850.4,458.4 L866.3,442.5 L882.2,424.4 L897.6,404.4 L912.4,382.8 L925.9,360.0 L937.8,336.5 L947.5,313.2 L954.5,290.9 L958.4,270.3 L958.9,252.4 L955.7,237.9 L948.8,227.3 L938.4,220.9 L924.6,218.8 L907.9,220.7 L889.0,226.1 L868.3,234.6 L846.7,245.4 L824.6,258.0 L802.8,271.8 L781.5,286.3 L761.3,301.2 L742.4,316.2 L724.9,331.0 L709.1,345.5 L694.9,359.6 L682.3,373.4 L671.4,386.7 L661.9,399.6 L653.8,412.1 L647.0,424.1 L641.3,435.8 L636.8,447.0 L633.2,457.9 L630.5,468.4 L628.7,478.5 L627.5,488.2 L627.0,497.6 L627.1,506.7 L627.8,515.4 L629.0,523.7 L630.8,531.7 L633.1,539.3 L635.9,546.6 L639.2,553.5 L643.1,559.9 L647.5,565.9 L652.5,571.5 L658.2,576.5 L664.6,581.0 L671.7,584.8 L679.6,588.0 L688.3,590.4 L698.0,591.8 L708.8,592.2 L720.6,591.4 L733.6,589.2 L747.9,585.4 L763.4,579.7 L780.3,571.8 L798.5,561.4 L818.1,548.2 L838.9,531.8 L860.8,511.9 L883.5,488.4 L906.7,461.0 L929.9,430.0 L952.3,395.6 L973.3,358.7 L991.8,320.2 L1006.9,281.7 L1017.5,245.0 L1022.8,212.0 L1021.9,184.6 L1014.4,164.3 L1000.4,152.0 L980.3,147.8 L954.8,151.1 L925.1,161.0 L892.4,175.8 L858.1,194.1 L823.4,214.4 L789.3,235.6 L756.6,256.8 L726.1,277.5 L698.0,297.2 L672.4,315.9 L649.6,333.4 L629.3,349.9 L611.5,365.4 L595.9,380.0 L582.3,393.8 L570.5,406.9 L560.1,419.2 L551.1,431.0 L543.1,442.2 L535.9,452.9 L529.4,463.0 L523.4,472.7 L517.8,481.9 L512.3,490.6 L506.9,498.8 L501.5,506.5 L495.9,513.7 L490.2,520.4 L484.0,526.5 L477.5,532.0 L470.5,536.9 L462.9,541.0 L454.7,544.3 L445.7,546.8 L436.0,548.2 L425.4,548.6 L413.9,547.7 L401.5,545.3 L388.0,541.4 L373.6,535.6 L358.1,527.8 L341.6,517.8 L324.2,505.3 L306.0,490.2 L287.3,472.3 L268.2,451.6 L249.2,428.1 L230.6,402.2 L213.1,374.1 L197.3,344.7 L183.8,314.8 L173.3,285.6 L166.6,258.2 L164.2,234.1 L166.6,214.2 L173.8,199.6 L185.8,190.6 L202.3,187.5 L222.7,189.8 L246.2,196.8 L271.9,207.8 L298.9,221.6 L326.4,237.4 L353.6,254.4 L379.8,272.0 L404.7,289.5 L427.7,306.9 L448.8,323.7 L467.9,339.9 L484.9,355.5 L499.9,370.5 L513.0,384.9 L524.5,398.6 L534.3,411.8" stroke="#d2e21b"></path><path d="M529.6,405.3 L538.7,418.2 L546.5,430.7 L553.2,442.6 L558.8,454.2 L563.6,465.3 L567.7,476.1 L571.2,486.5 L574.1,496.5 L576.7,506.2 L578.9,515.6 L580.8,524.7 L582.6,533.5 L584.2,542.0 L585.7,550.2 L587.2,558.2 L588.6,565.9 L590.1,573.3 L591.6,580.5 L593.2,587.4 L594.9,594.1 L596.7,600.6 L598.7,606.8 L600.8,612.8 L603.2,618.5 L605.9,624.0 L608.8,629.3 L612.1,634.3 L615.7,639.1 L619.7,643.5 L624.3,647.7 L629.3,651.6 L634.9,655.0 L641.3,658.1 L648.3,660.7 L656.2,662.8 L665.0,664.2 L674.9,664.8 L685.9,664.6 L698.1,663.2 L711.8,660.6 L727.0,656.4 L743.9,650.2 L762.5,641.7 L783.1,630.5 L805.5,616.0 L830.0,597.6 L856.2,574.7 L884.2,546.8 L913.5,513.5 L943.5,474.4 L973.5,429.7 L1002.4,380.1 L1028.9,326.9 L1051.3,272.4 L1068.1,219.4 L1077.5,171.3 L1078.1,131.4 L1069.2,102.7 L1050.4,86.7 L1022.4,83.6 L986.6,92.0 L944.9,109.6 L899.4,133.3 L852.2,160.5 L805.3,188.7 L760.1,216.3 L717.7,242.2 L678.7,266.0 L643.4,287.4 L612.0,306.6 L584.3,323.7 L560.0,339.0 L538.8,352.7 L520.3,365.0 L504.3,376.2 L490.3,386.3 L478.0,395.5 L467.1,403.9 L457.3,411.5 L448.3,418.4 L440.1,424.5 L432.2,429.9 L424.7,434.6 L417.3,438.6 L410.0,441.8 L402.6,444.2 L395.1,445.7 L387.3,446.4 L379.3,446.2 L371.1,445.0 L362.5,442.9 L353.7,439.6 L344.7,435.3 L335.4,429.9 L326.1,423.5 L316.7,415.9 L307.4,407.4 L298.3,397.9 L289.6,387.5 L281.5,376.6 L274.0,365.1 L267.5,353.5 L262.1,341.9 L257.9,330.6 L255.2,320.0 L254.1,310.4 L254.6,302.0 L256.8,295.1 L260.7,289.9 L266.3,286.4 L273.3,284.7 L281.6,284.8 L291.1,286.7 L301.5,290.1 L312.5,294.8 L323.9,300.8 L335.5,307.8 L347.0,315.6 L358.1,324.0 L368.8,332.8 L378.9,341.9 L388.3,351.2 L396.9,360.5 L404.5,369.9 L411.3,379.1 L417.1,388.1 L422.0,396.9 L425.9,405.5 L428.9,413.7 L431.0,421.6 L432.3,429.2 L432.6,436.3 L432.1,442.9 L430.9,449.1 L428.8,454.7 L425.9,459.8 L422.3,464.3 L417.9,468.0 L412.7,471.1 L406.8,473.3 L400.2,474.7 L392.8,475.1 L384.8,474.6 L376.0,472.9 L366.6,470.0 L356.6,465.9 L346.0,460.4 L335.0,453.5 L323.5,445.1 L311.9,435.3 L300.1,424.0 L288.4,411.4 L277.0,397.5 L266.2,382.6 L256.2,366.9 L247.3,350.8 L239.9,334.6 L234.2,318.9 L230.5,304.2 L228.9,290.8 L229.8,279.4 L233.1,270.2 L238.8,263.5 L246.8,259.4 L256.9,258.0 L268.8,259.2 L282.2,262.7 L296.8,268.3 L312.0,275.7 L327.6,284.5 L343.2,294.4 L358.5,305.0 L373.2,316.2 L387.1,327.7 L400.0,339.4 L411.8,351.1 L422.5,362.7 L432.0,374.1 L440.3,385.2 L447.4,396.1 L453.3,406.7 L458.1,417.0 L461.9,426.9 L464.7,436.4 L466.5,445.5 L467.4,454.2 L467.4,462.5 L466.6,470.4 L464.9,477.7 L462.5,484.6 L459.2,490.9 L455.3,496.6 L450.5,501.7 L444.9,506.1 L438.6,509.7 L431.5,512.5 L423.5,514.4 L414.7,515.2 L405.0,515.0 L394.5,513.4 L383.1,510.5 L370.8,506.0 L357.7,499.9 L343.8,491.9 L329.2,482.0 L314.0,469.9 L298.4,455.8 L282.6,439.5 L266.9,421.1 L251.6,400.8 L237.1,379.0 L223.9,356.0 L212.4,332.6 L203.2,309.5 L196.7,287.4 L193.4,267.3 L193.5,250.0 L197.3,236.1 L204.8,226.3 L215.9,220.6 L230.2,219.2 L247.2,221.7 L266.4,227.6 L287.2,236.5 L308.9,247.6 L330.9,260.4 L352.7,274.4 L373.8,289.0 L393.7,303.8 L412.4,318.7 L429.5,333.5 L445.1,347.9 L458.9,362.0 L471.2,375.7 L481.9,388.9 L491.2,401.7 L499.0,414.1 L505.6,426.1 L511.0,437.6 L515.4,448.8 L518.8,459.6 L521.3,470.0 L523.1,480.1 L524.1,489.7 L524.5,499.1 L524.2,508.1 L523.4,516.7 L522.1,525.0 L520.2,532.9 L517.8,540.4 L514.8,547.6 L511.4,554.4 L507.4,560.7 L502.8,566.6 L497.6,572.0 L491.8,576.9 L485.2,581.3 L477.9,584.9 L469.8,587.9 L460.8,590.0 L450.8,591.2 L439.8,591.3 L427.6,590.2 L414.3,587.6 L399.7,583.2 L383.9,577.0 L366.6,568.4 L348.1,557.3 L328.2,543.3 L307.1,526.0 L285.0,505.3 L262.2,480.8 L239.0,452.5 L216.1,420.6 L194.0,385.6 L173.7,348.2 L156.1,309.7 L142.2,271.7 L133.0,236.0 L129.4,204.5 L132.1,179.0 L141.3,160.9 L156.9,150.8 L178.5,148.7 L205.1,153.9 L235.7,165.2 L268.8,181.0 L303.2,199.9 L337.7,220.4 L371.3,241.6 L403.4,262.7 L433.2,283.0 L460.5,302.5 L485.3,320.8 L507.3,338.1 L526.9,354.3 L544.0,369.6 L559.0,383.9 L572.1,397.5 L583.5,410.4 L593.4,422.6 L602.2,434.2 L609.9,445.3 L616.8,455.9 L623.1,465.9 L629.0,475.5 L634.5,484.6 L639.9,493.2 L645.2,501.3 L650.6,509.0 L656.2,516.1 L662.0,522.7 L668.1,528.7 L674.7,534.1 L681.8,538.9 L689.5,542.9 L697.8,546.1 L706.8,548.4 L716.7,549.7 L727.4,549.9 L739.0,548.8 L751.7,546.3 L765.3,542.1 L779.9,536.1 L795.6,528.0 L812.3,517.6 L829.9,504.8 L848.3,489.2 L867.2,470.9 L886.4,449.6 L905.6,425.7 L924.1,399.2 L941.6,370.7 L957.4,340.9 L970.6,310.8 L980.7,281.4 L987.0,254.2 L988.8,230.3 L985.9,210.9 L978.0,196.8 L965.2,188.6 L948.0,186.2 L927.0,189.2 L902.9,197.0 L876.7,208.5 L849.4,222.8 L821.7,238.9 L794.4,256.2 L768.1,273.9 L743.3,291.5 L720.4,308.9 L699.4,325.7 L680.5,341.9 L663.7,357.5 L648.8,372.4 L635.8,386.7 L624.6,400.4 L614.9,413.5 L606.5,426.1 L599.4,438.3 L593.3,450.0 L588.2,461.3" stroke="#fde725"></path></svg>
+      <span class="fp" style="left:30.37%;top:48.59%"></span><span class="fpl" style="left:30.37%;top:48.59%">C₋</span>
+      <span class="fp" style="left:74.35%;top:48.59%"></span><span class="fpl" style="left:74.35%;top:48.59%">C₊</span>
+      <div class="photo" style="left:30.37%;top:48.59%"><img src="portrait.jpg" alt="Portrait of Alessandro Raganato" width="640" height="800"></div>
+      <nav aria-label="Pages on the attractor">
+<a class="pt" href="#research" style="left:9.0%;top:46.8%"><span class="dot"></span><span class="lab">Research <span class="sub"></span></span></a>
+<a class="pt" href="#publications" style="left:21.7%;top:12.0%"><span class="dot"></span><span class="lab">Publications <span class="sub"></span></span></a>
+<a class="pt flip" href="#cv" style="left:81.9%;top:17.3%"><span class="dot"></span><span class="lab">CV <span class="sub"></span></span></a>
+<a class="pt flip" href="#teaching" style="left:93.5%;top:43.3%"><span class="dot"></span><span class="lab">Teaching <span class="sub"></span></span></a>
+<a class="pt" href="#contact" style="left:49.6%;top:69.9%"><span class="dot"></span><span class="lab">Contact <span class="sub"></span></span></a>
+      </nav>
+    </div>
+  </div>
+  <div class="grid3">
+    <div class="tile t1">
+      <h2 class="h2">t = now</h2>
+      <ul class="news">
+        <li><time>Dec 2026</time>Presenting a poster at the AGU Annual Meeting 2026 in San Francisco, CA.</li>
+        <li><time>Sep 2026</time>New paper on AMOC analyses in models and reanalyses out now in the <i>Journal of Climate</i>. <a href="https://doi.org/10.1175/JCLI-D-25-0618.1" target="_blank" rel="noopener">DOI</a></li>
+        <li><time>Aug 2026</time>Took part in the E3SM Webinar series.</li>
+        <li><time>May 2026</time>Attended the ImPACTS SciDAC All Hands Annual Meeting at Los Alamos, NM.</li>
+      </ul>
+    </div>
+    <div class="tile t2">
+      <h2 class="h2">Who</h2>
+      <p style="margin:0 0 12px">I am a Ph.D. candidate at the Georgia Institute of Technology, advised by Professor Annalisa Bracco in the School of Earth and Atmospheric Sciences. I develop data-driven methods, from dimensionality reduction and manifold learning to information theory, to evaluate how faithfully climate models reproduce the AMOC and its future projections, in collaboration with Los Alamos National Laboratory through the DOE ImPACTS SciDAC project.</p>
+      <p style="margin:0 0 12px">Before Georgia Tech, I was a scientific consultant in the Earth System Physics Section of the International Centre for Theoretical Physics in Trieste. I received my M.Sc. in Physics <i>cum laude</i> from the University of Trieste.</p>
+      <p style="margin:0;color:var(--mut)">Off the attractor, my favourite books: <i>One Hundred Years of Solitude</i>, <i>Anna Karenina</i> and <i>The Count of Monte Cristo</i>.</p>
+    </div>
+    <div class="tile t3">
+      <h2 class="h2">Initial conditions</h2>
+      <p class="mono" style="margin:0;font-size:.8rem;line-height:2">Office 3166, Ford Building<br>School of Earth and Atmospheric Sciences<br>Georgia Institute of Technology, Atlanta, GA<br><a href="mailto:araganato3@gatech.edu">araganato3@gatech.edu</a><br><a href="https://scholar.google.com/citations?user=MlIGTbAAAAAJ" target="_blank" rel="noopener">Google Scholar</a> · <a href="https://orcid.org/0009-0009-1325-5831" target="_blank" rel="noopener">ORCID</a> · <a href="https://github.com/AlessandroRaganato" target="_blank" rel="noopener">GitHub</a><br><a href="cv.pdf" target="_blank" rel="noopener">Curriculum Vitae (PDF)</a></p>
     </div>
   </div>
 </section>
 
-<!-- ===================== RESEARCH ===================== -->
+<!-- ===================== RESEARCH · double gyre ===================== -->
 <section class="page" id="page-research" aria-label="Research">
-  <div class="page-head">
-    <h2>Research</h2>
-  </div>
-  <div class="projects">
-    <article class="project">
-      <div class="side"><strong>Atlantic Meridional Overturning Circulation</strong>Georgia Tech, with Los Alamos National Laboratory</div>
-      <div>
+  <div class="split rev">
+    <div class="plotcol">
+      <div class="plot" style="aspect-ratio:1/2;border:1px solid var(--rule);background:var(--surf)">
+        <img src="images/site/gyres.png" alt="" width="600" height="1200">
+        <nav aria-label="Projects on the gyre">
+<a class="pt" href="#research/attractor" style="left:12%;top:25%"><span class="dot"></span><span class="lab">The AMOC as a dynamical system <span class="sub"></span></span></a>
+<a class="pt" href="#research/amoc" style="left:12%;top:75%"><span class="dot"></span><span class="lab">The AMOC across models and reanalyses <span class="sub"></span></span></a>
+<a class="pt" href="#research/teleconnections" style="left:4%;top:45%"><span class="dot"></span><span class="lab">Tropical teleconnections <span class="sub"></span></span></a>
+        </nav>
+      </div>
+      <div class="axis"><span>west</span><span>dashed: separatrix ψ = 0</span><span>east</span></div>
+    </div>
+    <div class="text">
+      <p class="kicker">Research</p>
+      <h1 class="display">Three <i>circulations</i> I follow</h1>
+      <article class="card">
+        <span class="tag">AMOC · dynamical systems</span>
+        <h3><a href="#research/attractor">Where the memory of the AMOC system lives</a></h3>
+        <p>Overturning, freshwater transport and temperature joined into one state space across reanalyses, forced and coupled models. Temperature carries the memory, and resolution loosens the link between overturning and freshwater transport.</p>
+        <p class="note">Working paper · AGU Annual Meeting 2026, poster GC11I-0830</p>
+        <a class="more" href="#research/attractor">Read more about this project →</a>
+      </article>
+      <article class="card">
+        <span class="tag">AMOC · Georgia Tech with Los Alamos National Laboratory</span>
         <h3><a href="#research/amoc">Why models and reanalyses disagree about the AMOC</a></h3>
-        <p class="note">Related: Raganato et al. (2026), <i>Journal of Climate</i>.</p>
-        <p><a class="more" href="#research/amoc">Read more about this project →</a></p>
-      </div>
-    </article>
-    <article class="project">
-      <div class="side"><strong>Methods</strong>Georgia Tech</div>
-      <div>
-        <h3>Data-driven evaluation of climate models</h3>
-        <p>Building on the manifold-learning framework of Falasca et al. (2022), I apply dimensionality reduction, mutual information and time-series analysis to identify structure and dependencies in high-dimensional climate fields. The aim is to measure where a model’s dynamics depart from the observed system, rather than comparing mean states alone.</p>
-      </div>
-    </article>
-    <article class="project">
-      <div class="side"><strong>Teleconnections</strong>ICTP, Trieste</div>
-      <div>
+        <p>Ten datasets, three latitudes, the salt-advection feedback and the gyres. The products agree on the shape of the overturning, but not on its strength or on its stability indicators.</p>
+        <p class="note">Raganato et al. (2026), <i>Journal of Climate</i></p>
+        <a class="more" href="#research/amoc">Read more about this project →</a>
+      </article>
+      <article class="card">
+        <span class="tag">Teleconnections · ICTP, Trieste</span>
         <h3><a href="#research/teleconnections">Tropical forcing of the North Atlantic–European climate</a></h3>
-        <p class="note">Related: Raganato et al. (2025), <i>Journal of Climate</i>; Reale et al. (2025), <i>Geophysical Research Letters</i>.</p>
-        <p><a class="more" href="#research/teleconnections">Read more about this project →</a></p>
-      </div>
-    </article>
+        <p>How the Indian Ocean Dipole reaches Europe in early winter through a Rossby wave train, and why seasonal forecast systems underestimate it.</p>
+        <p class="note">Raganato et al. (2025), <i>Journal of Climate</i> · Reale et al. (2025), <i>Geophysical Research Letters</i></p>
+        <a class="more" href="#research/teleconnections">Read more about this project →</a>
+      </article>
+    </div>
   </div>
 </section>
 
-<!-- ===================== RESEARCH: AMOC ===================== -->
+<!-- ===================== PUBLICATIONS · recurrence plot ===================== -->
+<section class="page" id="page-publications" aria-label="Publications">
+  <div class="split" style="flex-wrap:wrap">
+    <div class="plotcol" style="flex:1 1 440px;max-width:600px">
+      <div class="plot" style="aspect-ratio:1/1;border:1px solid var(--rule)">
+        <img src="images/site/recurrence.jpg" alt="" width="1000" height="1000">
+        <nav aria-label="Papers on the diagonal">
+<a class="pt sq" href="#pub3" style="left:18%;top:82%"><span class="dot"></span><span class="lab">2025 · J. Climate <span class="sub">t₁</span></span></a>
+<a class="pt sq" href="#pub2" style="left:38%;top:62%"><span class="dot"></span><span class="lab">2025 · GRL <span class="sub">t₂</span></span></a>
+<a class="pt sq" href="#pub1" style="left:60%;top:40%"><span class="dot"></span><span class="lab">2026 · J. Climate <span class="sub">t₃</span></span></a>
+<a class="pt sq flip" href="#wp" style="left:82%;top:18%"><span class="dot"></span><span class="lab">Working paper <span class="sub">t₄</span></span></a>
+        </nav>
+      </div>
+      <p class="note">Distance matrix of the Lorenz trajectory, 900 states. Bright: the system has been here before. Papers sit on the diagonal, in time order.</p>
+      <div style="margin-top:32px">
+        <h2 class="h2">Talks and presentations</h2>
+        <ul class="talks"><li><b>E3SM Webinar</b> · Online, August 2026 · <a href="https://e3sm.atlassian.net/wiki/spaces/ECM/pages/6608257025/2026-08-27+All-Hands+Presentation+Meeting+Notes?xpis=eyJicmlkZ2UiOiJzbWFydExpbmtzIiwiaWQiOiIxNzk0ODU4NDE2ODA4Iiwic291cmNlIjoiY29uZmx1ZW5jZSJ9" target="_blank" rel="noopener">Session</a></li><li><b>All Hands Annual Meeting 2026, ImPACTS SciDAC Project</b> · Los Alamos, NM, May 2026</li><li><b>Advancing the Understanding of AMOC Dynamics and Stability through Manifold Learning</b> · <i>APS Global Physics Summit 2025</i>, March 2025</li><li><b>The combined impact of Indian Ocean dipole and ENSO on the North Atlantic–European circulation during early boreal winter in re-analysis and in the ECMWF-SEAS5 hindcast</b> · <i>European Geosciences Union General Assembly 2024 (EGU24)</i>, 3110 (2024)</li></ul>
+        <p class="note" style="margin-top:16px">A complete and current list is on <a href="https://scholar.google.com/citations?user=MlIGTbAAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.</p>
+      </div>
+    </div>
+    <div class="text">
+      <p class="kicker">Publications</p>
+      <h1 class="display">Things that <i>came back</i> from review</h1>
+      <ol class="pubs">
+        <li id="wp"><span class="yr">in prep.</span><div><span class="t">Structure of the AMOC Attractor Across Reanalyses and Ocean Models</span><span class="v">Working paper · <a href="#research/attractor">Project page</a></span></div></li>
+        <li id="pub1"><span class="yr">2026</span><div><span class="t">AMOC Discrepancies across Reanalyses and Models Limit Dynamical Understanding</span><span class="a"><b>Raganato, A.</b>, Bracco, A., Van Roekel, L., &amp; Iovino, D.</span><span class="v"><i>Journal of Climate</i>, 39(19), 5695–5716 · <a href="https://doi.org/10.1175/JCLI-D-25-0618.1" target="_blank" rel="noopener">DOI</a></span></div></li>
+        <li id="pub2"><span class="yr">2025</span><div><span class="t">Response of early winter precipitation and storm activity in the North Atlantic–European–Mediterranean region to Indian Ocean SST variability</span><span class="a">Reale, M., <b>Raganato, A.</b>, d’Andrea, F., Abid, M. A., Hochman, A., Chowdhury, N. R., … &amp; Kucharski, F.</span><span class="v"><i>Geophysical Research Letters</i>, 52(20), e2025GL116732 · <a href="https://doi.org/10.1029/2025GL116732" target="_blank" rel="noopener">DOI</a></span></div></li>
+        <li id="pub3"><span class="yr">2025</span><div><span class="t">The combined link of the Indian Ocean Dipole and ENSO with the North Atlantic–European circulation during early boreal winter in reanalysis and the ECMWF SEAS5 hindcast</span><span class="a"><b>Raganato, A.</b>, Abid, M. A., &amp; Kucharski, F.</span><span class="v"><i>Journal of Climate</i>, 38(2), 445–460 · <a href="https://doi.org/10.1175/JCLI-D-23-0703.1" target="_blank" rel="noopener">DOI</a></span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT · tipping point ===================== -->
+<section class="page" id="page-contact" aria-label="Contact">
+  <div class="split" style="flex-wrap:wrap">
+    <div class="text" style="flex:1 1 380px;gap:24px">
+      <p class="kicker">Contact</p>
+      <h1 class="display">Push me past the <i>tipping point</i></h1>
+      <div class="contact-grid">
+        <div class="tile t1"><h2 class="h2">Email</h2><p><a href="mailto:araganato3@gatech.edu">araganato3@gatech.edu</a></p></div>
+        <div class="tile t2"><h2 class="h2">Mailing address</h2><p>School of Earth and Atmospheric Sciences<br>Georgia Institute of Technology<br>Atlanta, GA 30332, USA</p></div>
+        <div class="tile t3"><h2 class="h2">Office</h2><p>Office 3166, Ford Building<br>Georgia Institute of Technology</p></div>
+        <div class="tile t4"><h2 class="h2">Profiles</h2><p><a href="https://scholar.google.com/citations?user=MlIGTbAAAAAJ" target="_blank" rel="noopener">Google Scholar</a><br><a href="https://orcid.org/0009-0009-1325-5831" target="_blank" rel="noopener">ORCID</a><br><a href="https://github.com/AlessandroRaganato" target="_blank" rel="noopener">GitHub</a></p></div>
+      </div>
+    </div>
+    <div style="flex:1.4 1 480px;min-width:0;display:flex;flex-direction:column;gap:20px">
+      <div style="display:flex;gap:12px">
+        <div class="mono" style="writing-mode:vertical-rl;transform:rotate(180deg);font-size:.64rem;color:var(--mut);text-align:center">overturning q →</div>
+        <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px">
+          <div class="tip">
+            <svg viewBox="0 0 800 500" aria-hidden="true" focusable="false">
+              <path d="M0.0,370.4 L800.0,370.4" fill="none" stroke="#2C2848" stroke-width="1.5" stroke-dasharray="4 6"></path>
+              <path d="M0.0,0.0 L16.8,3.1 L33.3,6.3 L49.6,9.4 L65.5,12.6 L81.2,15.7 L96.5,18.8 L111.6,22.0 L126.4,25.1 L140.9,28.2 L155.1,31.4 L169.1,34.5 L182.7,37.7 L196.1,40.8 L209.1,43.9 L221.9,47.1 L234.4,50.2 L246.6,53.4 L258.5,56.5 L270.2,59.6 L281.5,62.8 L292.6,65.9 L303.4,69.1 L313.8,72.2 L324.0,75.3 L334.0,78.5 L343.6,81.6 L352.9,84.7 L362.0,87.9 L370.7,91.0 L379.2,94.2 L387.4,97.3 L395.3,100.4 L402.9,103.6 L410.2,106.7 L417.3,109.9 L424.0,113.0 L430.5,116.1 L436.7,119.3 L442.5,122.4 L448.1,125.5 L453.5,128.7 L458.5,131.8 L463.2,135.0 L467.7,138.1 L471.8,141.2 L475.7,144.4 L479.3,147.5 L482.6,150.7 L485.6,153.8 L488.4,156.9 L490.8,160.1 L493.0,163.2 L494.8,166.4 L496.4,169.5 L497.7,172.6 L498.7,175.8 L499.4,178.9 L499.9,182.0 L500.0,185.2" fill="none" stroke="#5EC962" stroke-width="4"></path>
+              <path d="M500.0,185.2 L499.9,188.3 L499.4,191.5 L498.7,194.6 L497.7,197.7 L496.4,200.9 L494.8,204.0 L493.0,207.2 L490.8,210.3 L488.4,213.4 L485.6,216.6 L482.6,219.7 L479.3,222.8 L475.7,226.0 L471.8,229.1 L467.7,232.3 L463.2,235.4 L458.5,238.5 L453.5,241.7 L448.1,244.8 L442.5,248.0 L436.7,251.1 L430.5,254.2 L424.0,257.4 L417.3,260.5 L410.2,263.7 L402.9,266.8 L395.3,269.9 L387.4,273.1 L379.2,276.2 L370.7,279.3 L362.0,282.5 L352.9,285.6 L343.6,288.8 L334.0,291.9 L324.0,295.0 L313.8,298.2 L303.4,301.3 L292.6,304.5 L281.5,307.6 L270.2,310.7 L258.5,313.9 L246.6,317.0 L234.4,320.2 L221.9,323.3 L209.1,326.4 L196.1,329.6 L182.7,332.7 L169.1,335.8 L155.1,339.0 L140.9,342.1 L126.4,345.3 L111.6,348.4 L96.5,351.5 L81.2,354.7 L65.5,357.8 L49.6,361.0 L33.3,364.1 L16.8,367.2 L0.0,370.4" fill="none" stroke="#21918C" stroke-width="2.5" stroke-dasharray="10 8"></path>
+              <path d="M0.0,370.4 L13.6,372.9 L27.1,375.3 L40.7,377.8 L54.2,380.2 L67.8,382.5 L81.4,384.9 L94.9,387.2 L108.5,389.5 L122.0,391.7 L135.6,394.0 L149.2,396.2 L162.7,398.4 L176.3,400.6 L189.8,402.7 L203.4,404.8 L216.9,406.9 L230.5,409.0 L244.1,411.1 L257.6,413.1 L271.2,415.2 L284.7,417.2 L298.3,419.2 L311.9,421.2 L325.4,423.1 L339.0,425.1 L352.5,427.0 L366.1,428.9 L379.7,430.8 L393.2,432.7 L406.8,434.6 L420.3,436.4 L433.9,438.3 L447.5,440.1 L461.0,441.9 L474.6,443.7 L488.1,445.5 L501.7,447.3 L515.3,449.1 L528.8,450.8 L542.4,452.6 L555.9,454.3 L569.5,456.0 L583.1,457.7 L596.6,459.4 L610.2,461.1 L623.7,462.8 L637.3,464.5 L650.8,466.1 L664.4,467.8 L678.0,469.4 L691.5,471.1 L705.1,472.7 L718.6,474.3 L732.2,475.9 L745.8,477.5 L759.3,479.1 L772.9,480.7 L786.4,482.2 L800.0,483.8" fill="none" stroke="#3B528B" stroke-width="4"></path>
+            </svg>
+            <span class="tiplab" style="left:25%;top:8.3%"><i></i>ON branch</span><span class="tiplab" style="left:62.5%;top:37%"><i></i>saddle-node</span><span class="tiplab" style="left:46.9%;top:55.6%"><i></i>unstable</span><span class="tiplab" style="left:60%;top:88%"><i></i>OFF branch</span>
+            <span class="ball" id="ball" style="left:25%;top:8.3%"></span>
+          </div>
+          <div class="mono" style="font-size:.64rem;color:var(--mut);text-align:right">freshwater forcing F →</div>
+        </div>
+      </div>
+      <div class="slider">
+        <label for="forcing">Freshwater forcing F = <span id="Fval">0.100</span></label>
+        <input id="forcing" type="range" min="0" max="0.4" step="0.005" value="0.1">
+        <div class="state" aria-live="polite">q = <span id="qval">0.89</span> · <b id="branch">ON branch · overturning on</b></div>
+        <div class="hint" id="hint">Drag F past 0.25 to tip the system.</div>
+      </div>
+      <p class="note">Stommel’s two-box model (1961) in nondimensional form, dS/dt = F − |q|S with q = 1 − S. Add freshwater and the overturning weakens, then collapses. Coming back takes far more than going.</p>
+    </div>
+  </div>
+</section>
+
 <section class="page" id="page-research-amoc" aria-label="Why models and reanalyses disagree about the AMOC">
   <a class="back" href="#research">← All research</a>
   <div class="page-head">
@@ -334,11 +431,88 @@ footer a{color:var(--muted)}
 
     <h3>Why it matters</h3>
     <p>Large discrepancies affect not only ocean models but also the reanalyses, which are often treated as the reference. Before the AMOC's future can be projected with confidence, models need to represent salinity transport and gyre dynamics correctly, and the diverging behaviour in the South Atlantic must be understood. The North Atlantic subtropical gyre stands out as a consistent indicator of mean overturning strength across modelling strategies. Sustained observations, especially in the South Atlantic, are essential to constrain both models and reanalyses.</p>
-    <p class="note">This work is supported by the U.S. Department of Energy through the ImPACTS SciDAC project, in collaboration with Los Alamos National Laboratory.</p>
+    <p class="note-p">This work is supported by the U.S. Department of Energy through the ImPACTS SciDAC project, in collaboration with Los Alamos National Laboratory.</p>
   </article>
 </section>
+<section class="page" id="page-research-attractor" aria-label="Where the memory of the AMOC system lives">
+  <a class="back" href="#research">← All research</a>
+  <div class="page-head">
+    <h2>Where the memory of the AMOC system lives</h2>
+    <p>Work in progress</p>
+  </div>
+  <article class="detail">
+    <p class="ref">Structure of the AMOC Attractor Across Reanalyses and Ocean Models. Working paper, in preparation. Presented at the AGU Annual Meeting 2026, San Francisco (poster GC11I-0830).</p>
 
-<!-- ===================== RESEARCH: TELECONNECTIONS ===================== -->
+    <h3>The question</h3>
+    <p>The AMOC is usually tracked through a few numbers, such as the strength of the overturning at 26.5°N or the freshwater it carries across 34°S. In <a href="#research/amoc">our previous work</a> we found that these indices, and the relationships between them, disagree markedly across reanalyses and models. Part of the reason may lie in the indices themselves: they collapse fields that evolve together into a single number per time step.</p>
+    <p>Here we treat the overturning, the freshwater transport it carries and the thermal structure in which it operates as one dynamical system. We ask which of the three carries its memory, how complex the system is, how much the fields tell about one another, and how all of this changes with model resolution and with an interactive atmosphere.</p>
+
+    <h3>Approach</h3>
+    <p>For each dataset we join three latitude–depth fields over the Atlantic (35°S–70°N, 0–5000 m) into a single monthly state space of about 10,000 variables: the overturning streamfunction (Ψ), the overturning component of the freshwater transport (F<sub>ov</sub>) and the zonally averaged potential temperature (⟨Θ⟩). We analyze twelve datasets:</p>
+    <ul class="findings">
+      <li><b>Four ocean reanalyses:</b> GODAS, ORAS5, SODA3.3.2 and GLORYS12v1.</li>
+      <li><b>Six forced ocean–sea ice simulations:</b> E3SM-MPAS, CESM-POP2 and CMCC-NEMO, each at coarse (~1°) and eddy-rich resolution.</li>
+      <li><b>Two fully coupled simulations:</b> E3SMv1 at low and high resolution.</li>
+    </ul>
+    <p>The trajectory of the system in this space is then characterized with three tools from dynamical systems and information theory:</p>
+    <ul class="findings">
+      <li>a common principal component basis, to visualize the attractor and see how each field contributes to it</li>
+      <li>extreme-value statistics of recurrences, which give the local dimension (the effective number of degrees of freedom around each state) and the extremal index (how long the system stays near a state)</li>
+      <li>entropy and adjusted mutual information, to measure how much information the fields share</li>
+    </ul>
+
+    <h3>Temperature organizes the slow evolution</h3>
+    <figure>
+      <img src="images/attractor/attractors-fig1.jpg" width="1600" height="1260" loading="lazy" alt="Twelve three-dimensional scatter plots of the leading principal components for SODA, MPAS LR and MPAS HR. In each row the full state space and the temperature projection are ordered by color from early to late years, while the overturning and freshwater projections form clouds with mixed colors.">
+      <figcaption><b>Attractors in a common basis.</b> Leading three principal components of the full state space (SP) and of the Ψ, F<sub>ov</sub> and ⟨Θ⟩ projections for SODA and the low- and high-resolution MPAS simulations. Colors show time.</figcaption>
+    </figure>
+    <p>In nearly every dataset the slow displacement of the attractor follows the thermal field, while the overturning forms a cloud with no temporal order. This does not mean the strength of the overturning has not changed, but that such changes are small compared with its month-to-month variability. The slow evolution of the system is carried by its thermal structure, and that thermal evolution is what temperature-based indices primarily capture.</p>
+
+    <h3>Temperature is the memory of the system</h3>
+    <figure>
+      <img src="images/attractor/persistence-fig3.jpg" width="1600" height="833" loading="lazy" alt="Ten panels of probability density functions of the extremal index for reanalyses and forced simulations. The temperature curve peaks between about 0.2 and 0.45 in every panel, while the overturning and freshwater curves peak close to 1.">
+      <figcaption><b>Persistence.</b> Distributions of the extremal index θ for the full state space and each field. Persistence, the mean time spent near a state, is 1/θ months.</figcaption>
+    </figure>
+    <p>The thermal field has the lowest extremal index in every dataset, corresponding to residence times of two to five months, whereas the overturning and the freshwater transport renew their state almost every month. Predictability of the system beyond a few months is therefore most likely to rest on temperature rather than on the overturning.</p>
+
+    <h3>A low-dimensional system</h3>
+    <figure>
+      <img src="images/attractor/locdim-fig2.jpg" width="1600" height="827" loading="lazy" alt="Ten panels of probability density functions of the local dimension, mostly between 5 and 30. The temperature curve is the narrowest and lowest in every panel, and the overturning curve broadens in the high-resolution simulations.">
+      <figcaption><b>Local dimension.</b> Distributions of the local dimension d for the full state space and each field, in the reanalyses and the low- and high-resolution forced simulations.</figcaption>
+    </figure>
+    <p>Although the state space is built from about 10,000 variables, its local dimension is of order 10: basin-scale dynamical constraints tie together the variability at different latitudes and depths. Temperature is always the simplest field, plausibly because air–sea heat exchange imprints on it the large spatial scales of the atmosphere. The overturning becomes more complex at higher resolution, as more of the ocean's small-scale dynamics is resolved.</p>
+
+    <h3>What the fields tell about one another</h3>
+    <figure>
+      <img src="images/attractor/information-fig4.jpg" width="1600" height="808" loading="lazy" alt="Three dot-plot panels. The first shows marginal entropies, with the overturning entropy rising strongly from low to high resolution in the models. The second and third show adjusted mutual information, largest between overturning and freshwater transport and decreasing from low to high resolution in all three model families.">
+      <figcaption><b>Entropy and shared information.</b> (a) Marginal entropy of each field. (b) Adjusted mutual information between pairs of fields. (c) Between each field and the other two combined. Open circles: low resolution; filled circles: high resolution.</figcaption>
+    </figure>
+    <p>The overturning shares far more information with the freshwater transport than with temperature, in every dataset. Both temperature and salinity are carried by the same circulation, but temperature anomalies are continuously damped by air–sea heat exchange, while salinity anomalies keep the imprint of the transport. At high resolution, the share of the overturning's information held by the freshwater transport falls by a factor of two to four in all three model families: in eddy-rich models the overturning is less constrained by the freshwater it carries.</p>
+
+    <h3>Does coupling change the picture?</h3>
+    <figure>
+      <img src="images/attractor/coupled-subpolar-fig5.jpg" width="887" height="845" loading="lazy" alt="A time series of freshwater transport at 58°N, positive and highly variable in E3SM LR and negative in E3SM HR and MPAS HR, with vertical profiles and maps of surface salinity and temperature showing a colder and fresher subpolar North Atlantic in E3SM LR.">
+      <figcaption><b>The subpolar North Atlantic in E3SM.</b> (a) Overturning freshwater transport at 58°N and (b) its vertical profile, for E3SM and MPAS. (c–h) Surface salinity and temperature in E3SM LR and HR and their difference.</figcaption>
+    </figure>
+    <p>The coupled E3SM simulations keep the thermal organization of the attractor, the hierarchy of persistence and the decrease of the overturning–freshwater dependence with resolution. They differ in which field changes most: in E3SM the largest gain in entropy with resolution is in the freshwater transport rather than the overturning. Much of the contrast comes from the low-resolution run, whose subpolar North Atlantic is much colder and fresher, with a positive freshwater transport at 58°N, opposite in sign to the high-resolution run. This cold and fresh bias is known in low-resolution E3SM and in other coarse models.</p>
+    <figure>
+      <img src="images/attractor/coupled-information-fig7.jpg" width="1600" height="810" loading="lazy" alt="Three dot-plot panels comparing forced MPAS and coupled E3SM at low and high resolution, for 1980–2005 and for the full record. Freshwater transport entropy increases most from low to high resolution in E3SM.">
+      <figcaption><b>Forced and coupled.</b> Entropy and adjusted mutual information for forced MPAS and coupled E3SM, over the common period 1980–2005 and over the full record.</figcaption>
+    </figure>
+
+    <h3>Main findings</h3>
+    <ul class="findings">
+      <li><b>The system is low-dimensional.</b> About ten effective degrees of freedom describe a state space built from about 10,000 variables.</li>
+      <li><b>Temperature carries its slow evolution and its memory.</b> Temperature-based indices track this slow evolution but carry less information on the overturning than the freshwater transport does.</li>
+      <li><b>Resolution loosens the link between overturning and freshwater transport.</b> This is relevant to the open question of whether the salt-advection feedback, which underlies the possibility of an AMOC collapse in simple models, remains effective in eddy-rich models.</li>
+      <li><b>Mean-state biases reshape the dynamics.</b> In the coupled simulations, a cold and fresh subpolar bias sets the low-resolution run apart in every diagnostic.</li>
+    </ul>
+
+    <h3>Why it matters</h3>
+    <p>Models and reanalyses differ not only in how strong their AMOC is, but in how overturning, freshwater transport and temperature are organized relative to one another. Evaluating models on this organization, rather than on AMOC strength alone, and treating temperature-based proxies with care, can help judge which simulations represent the processes that matter for AMOC stability.</p>
+    <p class="note-p">This work is supported by the U.S. Department of Energy through the ImPACTS SciDAC project, in collaboration with Los Alamos National Laboratory.</p>
+  </article>
+</section>
 <section class="page" id="page-research-teleconnections" aria-label="Tropical forcing of the North Atlantic–European climate">
   <a class="back" href="#research">← All research</a>
   <div class="page-head">
@@ -396,85 +570,17 @@ footer a{color:var(--muted)}
 
     <h3>Follow-up: storms and rainfall extremes</h3>
     <p>As a co-author, I contributed to a follow-up study led by M. Reale that extends this teleconnection to precipitation extremes and storm tracks over the North Atlantic, Europe and the Mediterranean (ERA5, 1979–2024). It confirms the December positive NAO-like response to the IOD and shows that a positive IOD brings more frequent, intense and long-lasting rain events at 50°–60°N, and fewer cyclones over the eastern Atlantic and western Mediterranean. These storm changes follow changes in baroclinicity, driven by a stronger north–south temperature gradient and vertical wind shear.</p>
-    <p class="note">Reale, M., <b>Raganato, A.</b>, D'Andrea, F., Abid, M. A., Hochman, A., Chowdhury, N. R., Salon, S., &amp; Kucharski, F. (2025). <i>Geophysical Research Letters</i>, 52, e2025GL116732. <a href="https://doi.org/10.1029/2025GL116732" target="_blank" rel="noopener">DOI</a></p>
+    <p class="note-p">Reale, M., <b>Raganato, A.</b>, D'Andrea, F., Abid, M. A., Hochman, A., Chowdhury, N. R., Salon, S., &amp; Kucharski, F. (2025). <i>Geophysical Research Letters</i>, 52, e2025GL116732. <a href="https://doi.org/10.1029/2025GL116732" target="_blank" rel="noopener">DOI</a></p>
   </article>
 </section>
-
-<!-- ===================== PUBLICATIONS ===================== -->
-<section class="page" id="page-publications" aria-label="Publications">
-  <div class="page-head">
-    <h2>Publications</h2>
-  </div>
-  <h3 class="pub-group">Journal articles</h3>
-  <ol class="pubs">
-    <li><div>
-      <span class="t">AMOC Discrepancies across Reanalyses and Models Limit Dynamical Understanding</span>
-      <span class="a"><b>Raganato, A.</b>, Bracco, A., Van Roekel, L., &amp; Iovino, D.</span>
-      <span class="v"><i>Journal of Climate</i>, 39(19), 5695–5716 (2026)</span>
-      <span class="links"><a href="https://doi.org/10.1175/JCLI-D-25-0618.1" target="_blank" rel="noopener">DOI</a></span>
-    </div></li>
-    <li><div>
-      <span class="t">Response of early winter precipitation and storm activity in the North Atlantic–European–Mediterranean region to Indian Ocean SST variability</span>
-      <span class="a">Reale, M., <b>Raganato, A.</b>, d’Andrea, F., Abid, M. A., Hochman, A., Chowdhury, N. R., … &amp; Kucharski, F.</span>
-      <span class="v"><i>Geophysical Research Letters</i>, 52(20), e2025GL116732 (2025)</span>
-      <span class="links"><a href="https://doi.org/10.1029/2025GL116732" target="_blank" rel="noopener">DOI</a></span>
-    </div></li>
-    <li><div>
-      <span class="t">The combined link of the Indian Ocean Dipole and ENSO with the North Atlantic–European circulation during early boreal winter in reanalysis and the ECMWF SEAS5 hindcast</span>
-      <span class="a"><b>Raganato, A.</b>, Abid, M. A., &amp; Kucharski, F.</span>
-      <span class="v"><i>Journal of Climate</i>, 38(2), 445–460 (2025)</span>
-      <span class="links"><a href="https://doi.org/10.1175/JCLI-D-23-0703.1" target="_blank" rel="noopener">DOI</a></span>
-    </div></li>
-  </ol>
-
-  <h3 class="pub-group">Working papers</h3>
-  <ul class="pubs plain">
-    <li><div>
-      <span class="t">Structure of the AMOC Attractor Across Reanalyses and Ocean Models</span>
-      <span class="v">Working paper</span>
-    </div></li>
-  </ul>
-
-  <h3 class="pub-group">Talks and presentations</h3>
-  <ul class="pubs plain">
-    <li><div>
-      <span class="t">E3SM Webinar</span>
-      <span class="v">Online, August 2026</span>
-      <span class="links"><a href="https://e3sm.atlassian.net/wiki/spaces/ECM/pages/6608257025/2026-08-27+All-Hands+Presentation+Meeting+Notes?xpis=eyJicmlkZ2UiOiJzbWFydExpbmtzIiwiaWQiOiIxNzk0ODU4NDE2ODA4Iiwic291cmNlIjoiY29uZmx1ZW5jZSJ9" target="_blank" rel="noopener">Session</a></span>
-    </div></li>
-    <li><div>
-      <span class="t">All Hands Annual Meeting 2026, ImPACTS SciDAC Project</span>
-      <span class="v">Los Alamos, NM, May 2026</span>
-    </div></li>
-    <li><div>
-      <span class="t">Advancing the Understanding of AMOC Dynamics and Stability through Manifold Learning</span>
-      <span class="a"><b>Raganato, A.</b>, &amp; Bracco, A.</span>
-      <span class="v"><i>APS Global Physics Summit 2025</i>, March 2025</span>
-    </div></li>
-    <li><div>
-      <span class="t">The combined impact of Indian Ocean dipole and ENSO on the North Atlantic–European circulation during early boreal winter in re-analysis and in the ECMWF-SEAS5 hindcast</span>
-      <span class="a">Kucharski, F., <b>Raganato, A.</b>, &amp; Adnan Abid, M.</span>
-      <span class="v"><i>European Geosciences Union General Assembly 2024 (EGU24)</i>, 3110 (2024)</span>
-    </div></li>
-  </ul>
-  <p class="note">A complete and current list is available on <a href="https://scholar.google.com/citations?user=MlIGTbAAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.</p>
-</section>
-
 <!-- ===================== CV ===================== -->
 <section class="page" id="page-cv" aria-label="Curriculum Vitae">
   <div class="page-head cv-top">
     <div><h2>Curriculum Vitae</h2><p>Updated September 2026</p></div>
     <a class="btn" href="cv.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
   </div>
-
-  <div class="cv-frame">
-    <object data="cv.pdf#view=FitH" type="application/pdf" aria-label="Curriculum Vitae (PDF)">
-      <p class="note">Your browser can't display the PDF here. <a href="cv.pdf" target="_blank" rel="noopener">Open the CV (PDF)</a> instead.</p>
-    </object>
-  </div>
+  <div id="cv-pages" class="cv-pages"><p class="note-p">Loading the CV… If it does not appear, <a href="cv.pdf" target="_blank" rel="noopener">open the PDF</a>.</p></div>
 </section>
-
-<!-- ===================== TEACHING ===================== -->
 <section class="page" id="page-teaching" aria-label="Teaching">
   <div class="page-head">
     <h2>Teaching</h2>
@@ -491,45 +597,103 @@ footer a{color:var(--muted)}
   </div>
 </section>
 
-<!-- ===================== CONTACT ===================== -->
-<section class="page" id="page-contact" aria-label="Contact">
-  <div class="page-head">
-    <h2>Contact</h2>
-    <p>I welcome inquiries about research collaborations and opportunities.</p>
-  </div>
-  <div class="contact-grid">
-    <div><div class="label">Email</div><p><a href="mailto:araganato3@gatech.edu">araganato3@gatech.edu</a></p></div>
-    <div><div class="label">Mailing address</div><p>School of Earth and Atmospheric Sciences<br>Georgia Institute of Technology<br>Atlanta, GA 30332, USA</p></div>
-    <div><div class="label">Office</div><p>Office 3166, Ford Building<br>Georgia Institute of Technology<br>Atlanta, GA</p></div>
-    <div><div class="label">Profiles</div><p><a href="https://scholar.google.com/citations?user=MlIGTbAAAAAJ" target="_blank" rel="noopener">Google Scholar</a><br><a href="https://orcid.org/0009-0009-1325-5831" target="_blank" rel="noopener">ORCID</a><br><a href="https://github.com/AlessandroRaganato" target="_blank" rel="noopener">GitHub</a></p></div>
-  </div>
-</section>
-
 </main>
 
 <footer>
-  <div class="container">
-    <span>© 2026 Alessandro Raganato</span>
-    <span>School of Earth and Atmospheric Sciences, Georgia Institute of Technology</span>
+  <div class="wrap">
+    <span>© 2026 Alessandro Raganato · School of Earth and Atmospheric Sciences, Georgia Institute of Technology</span>
   </div>
 </footer>
-
 <script>
 (function(){
-  var pages=['home','research','publications','cv','teaching','contact','research-amoc','research-teleconnections'];
-  var links=[].slice.call(document.querySelectorAll('nav.primary a'));
+  var pages=['home','research','publications','cv','teaching','contact','research-amoc','research-attractor','research-teleconnections'];
+  var eqs={home:'ẋ = σ(y − x)',research:'ψ = sin(πx̃) sin(πy)',publications:'R(i,j) = ‖xᵢ − xⱼ‖',contact:'dS/dt = F − |q|S',cv:'x(t), t ∈ [M.Sc., Ph.D.]',teaching:'∂ₜ(knowledge) > 0'};
+  var links=[].slice.call(document.querySelectorAll('.top nav a'));
   function show(fromClick){
-    var id=(location.hash||'#home').slice(1).replace('/','-');
-    if(pages.indexOf(id)<0)id='home';
+    var raw=(location.hash||'#home').slice(1);
+    var id=raw.replace('/','-');
+    if(pages.indexOf(id)<0){
+      var el=document.getElementById(raw);
+      if(el){var p=el.closest('.page');if(p){id=p.id.replace('page-','');}}
+      if(pages.indexOf(id)<0)id='home';
+    }
     var section=id.split('-')[0];
     pages.forEach(function(p){document.getElementById('page-'+p).classList.toggle('active',p===id)});
     links.forEach(function(a){if(a.dataset.page===section)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-    var name=id===section?document.querySelector('[data-page="'+id+'"]').textContent:document.querySelector('#page-'+id+' h2').textContent;
-    document.title=(id==='home'?'Alessandro Raganato':name+' | Alessandro Raganato')+' | Georgia Tech';
-    if(fromClick){var nav=document.querySelector('nav.primary');var y=nav.offsetTop;if(window.scrollY>y)window.scrollTo(0,y);document.getElementById('main').focus({preventScroll:true})}
+    document.getElementById('eq').textContent=eqs[section]||eqs.home;
+    if(id==='cv')renderCV();
+    var h=document.querySelector('#page-'+id+' h1, #page-'+id+' h2');
+    document.title=(id==='home'?'Alessandro Raganato':(h?h.textContent:section)+' | Alessandro Raganato')+' | Georgia Tech';
+    if(fromClick){window.scrollTo(0,0);document.getElementById('main').focus({preventScroll:true})}
+    var anchor=document.getElementById(raw);
+    if(anchor&&!anchor.classList.contains('page'))anchor.scrollIntoView();
+  }
+
+  // CV: render every page of cv.pdf at full width (pdf.js), so the page itself scrolls, not an inner viewer
+  var cvDone=false;
+  function renderCV(){
+    if(cvDone)return; cvDone=true;
+    var box=document.getElementById('cv-pages');
+    var sc=document.createElement('script');
+    sc.src='js/pdf.min.js';
+    sc.onload=function(){
+      var lib=window.pdfjsLib; lib.GlobalWorkerOptions.workerSrc='js/pdf.worker.min.js';
+      lib.getDocument('cv.pdf').promise.then(function(pdf){
+        box.innerHTML='';
+        var w=box.clientWidth||1000, ratio=Math.min(window.devicePixelRatio||1,2);
+        var chain=Promise.resolve();
+        for(var i=1;i<=pdf.numPages;i++){(function(n){chain=chain.then(function(){return pdf.getPage(n).then(function(page){
+          var v=page.getViewport({scale:1}); var vp=page.getViewport({scale:(w/v.width)*ratio});
+          var c=document.createElement('canvas'); c.width=vp.width; c.height=vp.height; c.setAttribute('aria-label','CV page '+n); box.appendChild(c);
+          return page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+        });});})(i);}
+      }).catch(function(){cvDone=false;});
+    };
+    document.head.appendChild(sc);
   }
   window.addEventListener('hashchange',function(){show(true)});
   show(false);
+
+
+  // Home: move the photo with the Lorenz system, integrated live (RK4), projected on x–z like the drawn attractor
+  (function(){
+    var ph=document.querySelector('.photo'); if(!ph)return;
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var s=10,r=28,b=8/3,h=0.002, X=-6.7867, Y=-3.6786, Z=28.9473, t0=null;
+    function px(x){return ((x+19.4989)/37.1768*1060+20)/1100*100;} function pz(z){return (760-((z-3.8906)/44.884*720+20))/760*100;}
+    var cx=px(-8.4853), cz=pz(27);
+    function f(x,y,z){return [s*(y-x), x*(r-z)-y, x*y-b*z];}
+    function step(){
+      var k1=f(X,Y,Z), k2=f(X+h/2*k1[0],Y+h/2*k1[1],Z+h/2*k1[2]), k3=f(X+h/2*k2[0],Y+h/2*k2[1],Z+h/2*k2[2]), k4=f(X+h*k3[0],Y+h*k3[1],Z+h*k3[2]);
+      X+=h/6*(k1[0]+2*k2[0]+2*k3[0]+k4[0]); Y+=h/6*(k1[1]+2*k2[1]+2*k3[1]+k4[1]); Z+=h/6*(k1[2]+2*k2[2]+2*k3[2]+k4[2]);
+    }
+    var last=null;
+    function frame(t){
+      if(t0===null)t0=t;
+      var dtms=last===null?16:Math.min(50,t-last); last=t, el=t-t0;
+      if(el>1500){var n=Math.round(dtms/16*3); for(var i=0;i<n;i++)step();}
+      var w=Math.max(0,Math.min(1,(el-1500)/1200)); w=w*w*(3-2*w);
+      ph.style.left=(cx+(px(X)-cx)*w)+'%';
+      ph.style.top=(cz+(pz(Z)-cz)*w)+'%';
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  })();
+
+  // Stommel tipping point
+  var F=document.getElementById('forcing'),branch='on';
+  function upd(){
+    var f=parseFloat(F.value);
+    if(branch==='on'&&f>0.25)branch='off';
+    if(branch==='off'&&f<=0.005)branch='on';
+    var S=branch==='on'?(1-Math.sqrt(Math.max(0,1-4*f)))/2:(1+Math.sqrt(1+4*f))/2, q=1-S;
+    document.getElementById('Fval').textContent=f.toFixed(3);
+    document.getElementById('qval').textContent=q.toFixed(2);
+    document.getElementById('branch').textContent=branch==='on'?'ON branch · overturning on':'OFF branch · collapsed';
+    document.getElementById('hint').textContent=branch==='on'?'Drag F past 0.25 to tip the system.':'Tipped. Lowering F below 0.25 is not enough: bring it back to zero to recover. That is hysteresis. Now you know how to reach me, too.';
+    var b=document.getElementById('ball');b.style.left=(f/0.4*100)+'%';b.style.top=((1-(q+0.35)/1.35)*100)+'%';
+  }
+  F.addEventListener('input',upd);upd();
 })();
 </script>
 </body>
