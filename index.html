@@ -134,6 +134,8 @@ h1.display i,h1.display em{color:var(--y)}
 .card h3 a{color:var(--txt);text-decoration:none}
 .card h3 a:hover{color:var(--y)}
 .card p{margin:0}
+.wip{display:inline-block;font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--bg);background:var(--y);padding:3px 8px;margin-left:8px;vertical-align:middle}
+.pt.nolink{cursor:default}
 .card .more{font-family:var(--mono);font-size:.76rem;min-height:44px;display:inline-flex;align-items:center}
 .axis{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.64rem;color:var(--mut)}
 
@@ -289,7 +291,7 @@ footer a{color:var(--mut)}
       <div class="plot" style="aspect-ratio:1/2;border:1px solid var(--rule);background:var(--surf)">
         <img src="images/site/gyres.png" alt="" width="600" height="1200">
         <nav aria-label="Projects on the gyre">
-<a class="pt" href="#research/attractor" style="left:12%;top:25%"><span class="dot"></span><span class="lab">The AMOC as a dynamical system <span class="sub"></span></span></a>
+<span class="pt nolink" style="left:12%;top:25%"><span class="dot"></span><span class="lab">The AMOC as a dynamical system <span class="sub">· work in progress</span></span></span>
 <a class="pt" href="#research/amoc" style="left:12%;top:75%"><span class="dot"></span><span class="lab">The AMOC across models and reanalyses <span class="sub"></span></span></a>
 <a class="pt" href="#research/teleconnections" style="left:4%;top:45%"><span class="dot"></span><span class="lab">Tropical teleconnections <span class="sub"></span></span></a>
         </nav>
@@ -301,10 +303,9 @@ footer a{color:var(--mut)}
       <h1 class="display">Three <i>circulations</i> I follow</h1>
       <article class="card">
         <span class="tag">AMOC · dynamical systems</span>
-        <h3><a href="#research/attractor">Where the memory of the AMOC system lives</a></h3>
-        <p>Overturning, freshwater transport and temperature joined into one state space across reanalyses, forced and coupled models. Temperature carries the memory, and resolution loosens the link between overturning and freshwater transport.</p>
+        <h3>Where the memory of the AMOC system lives <span class="wip">Work in progress</span></h3>
+        <p>Overturning, freshwater transport and temperature joined into one state space across reanalyses, forced and coupled models.</p>
         <p class="note">Working paper · AGU Annual Meeting 2026, poster GC11I-0830</p>
-        <a class="more" href="#research/attractor">Read more about this project →</a>
       </article>
       <article class="card">
         <span class="tag">AMOC · Georgia Tech with Los Alamos National Laboratory</span>
@@ -348,7 +349,7 @@ footer a{color:var(--mut)}
       <p class="kicker">Publications</p>
       <h1 class="display">Things that <i>came back</i> from review</h1>
       <ol class="pubs">
-        <li id="wp"><span class="yr">in prep.</span><div><span class="t">Structure of the AMOC Attractor Across Reanalyses and Ocean Models</span><span class="v">Working paper · <a href="#research/attractor">Project page</a></span></div></li>
+        <li id="wp"><span class="yr">in prep.</span><div><span class="t">Structure of the AMOC Attractor Across Reanalyses and Ocean Models</span><span class="v">Working paper</span></div></li>
         <li id="pub1"><span class="yr">2026</span><div><span class="t">AMOC Discrepancies across Reanalyses and Models Limit Dynamical Understanding</span><span class="a"><b>Raganato, A.</b>, Bracco, A., Van Roekel, L., &amp; Iovino, D.</span><span class="v"><i>Journal of Climate</i>, 39(19), 5695–5716 · <a href="https://doi.org/10.1175/JCLI-D-25-0618.1" target="_blank" rel="noopener">DOI</a></span></div></li>
         <li id="pub2"><span class="yr">2025</span><div><span class="t">Response of early winter precipitation and storm activity in the North Atlantic–European–Mediterranean region to Indian Ocean SST variability</span><span class="a">Reale, M., <b>Raganato, A.</b>, d’Andrea, F., Abid, M. A., Hochman, A., Chowdhury, N. R., … &amp; Kucharski, F.</span><span class="v"><i>Geophysical Research Letters</i>, 52(20), e2025GL116732 · <a href="https://doi.org/10.1029/2025GL116732" target="_blank" rel="noopener">DOI</a></span></div></li>
         <li id="pub3"><span class="yr">2025</span><div><span class="t">The combined link of the Indian Ocean Dipole and ENSO with the North Atlantic–European circulation during early boreal winter in reanalysis and the ECMWF SEAS5 hindcast</span><span class="a"><b>Raganato, A.</b>, Abid, M. A., &amp; Kucharski, F.</span><span class="v"><i>Journal of Climate</i>, 38(2), 445–460 · <a href="https://doi.org/10.1175/JCLI-D-23-0703.1" target="_blank" rel="noopener">DOI</a></span></div></li>
@@ -461,85 +462,6 @@ footer a{color:var(--mut)}
     <p class="note-p">This work is supported by the U.S. Department of Energy through the ImPACTS SciDAC project, in collaboration with Los Alamos National Laboratory.</p>
   </article>
 </section>
-<section class="page" id="page-research-attractor" aria-label="Where the memory of the AMOC system lives">
-  <a class="back" href="#research">← All research</a>
-  <div class="page-head">
-    <h2>Where the memory of the AMOC system lives</h2>
-    <p>Work in progress</p>
-  </div>
-  <article class="detail">
-    <p class="ref">Structure of the AMOC Attractor Across Reanalyses and Ocean Models. Working paper, in preparation. Presented at the AGU Annual Meeting 2026, San Francisco (poster GC11I-0830).</p>
-
-    <h3>The question</h3>
-    <p>The AMOC is usually tracked through a few numbers, such as the strength of the overturning at 26.5°N or the freshwater it carries across 34°S. In <a href="#research/amoc">our previous work</a> we found that these indices, and the relationships between them, disagree markedly across reanalyses and models. Part of the reason may lie in the indices themselves: they collapse fields that evolve together into a single number per time step.</p>
-    <p>Here we treat the overturning, the freshwater transport it carries and the thermal structure in which it operates as one dynamical system. We ask which of the three carries its memory, how complex the system is, how much the fields tell about one another, and how all of this changes with model resolution and with an interactive atmosphere.</p>
-
-    <h3>Approach</h3>
-    <p>For each dataset we join three latitude–depth fields over the Atlantic (35°S–70°N, 0–5000 m) into a single monthly state space of about 10,000 variables: the overturning streamfunction (Ψ), the overturning component of the freshwater transport (F<sub>ov</sub>) and the zonally averaged potential temperature (⟨Θ⟩). We analyze twelve datasets:</p>
-    <ul class="findings">
-      <li><b>Four ocean reanalyses:</b> GODAS, ORAS5, SODA3.3.2 and GLORYS12v1.</li>
-      <li><b>Six forced ocean–sea ice simulations:</b> E3SM-MPAS, CESM-POP2 and CMCC-NEMO, each at coarse (~1°) and eddy-rich resolution.</li>
-      <li><b>Two fully coupled simulations:</b> E3SMv1 at low and high resolution.</li>
-    </ul>
-    <p>The trajectory of the system in this space is then characterized with three tools from dynamical systems and information theory:</p>
-    <ul class="findings">
-      <li>a common principal component basis, to visualize the attractor and see how each field contributes to it</li>
-      <li>extreme-value statistics of recurrences, which give the local dimension (the effective number of degrees of freedom around each state) and the extremal index (how long the system stays near a state)</li>
-      <li>entropy and adjusted mutual information, to measure how much information the fields share</li>
-    </ul>
-
-    <h3>Temperature organizes the slow evolution</h3>
-    <figure>
-      <img src="images/attractor/attractors-fig1.jpg" width="1600" height="1260" loading="lazy" alt="Twelve three-dimensional scatter plots of the leading principal components for SODA, MPAS LR and MPAS HR. In each row the full state space and the temperature projection are ordered by color from early to late years, while the overturning and freshwater projections form clouds with mixed colors.">
-      <figcaption><b>Attractors in a common basis.</b> Leading three principal components of the full state space (SP) and of the Ψ, F<sub>ov</sub> and ⟨Θ⟩ projections for SODA and the low- and high-resolution MPAS simulations. Colors show time.</figcaption>
-    </figure>
-    <p>In nearly every dataset the slow displacement of the attractor follows the thermal field, while the overturning forms a cloud with no temporal order. This does not mean the strength of the overturning has not changed, but that such changes are small compared with its month-to-month variability. The slow evolution of the system is carried by its thermal structure, and that thermal evolution is what temperature-based indices primarily capture.</p>
-
-    <h3>Temperature is the memory of the system</h3>
-    <figure>
-      <img src="images/attractor/persistence-fig3.jpg" width="1600" height="833" loading="lazy" alt="Ten panels of probability density functions of the extremal index for reanalyses and forced simulations. The temperature curve peaks between about 0.2 and 0.45 in every panel, while the overturning and freshwater curves peak close to 1.">
-      <figcaption><b>Persistence.</b> Distributions of the extremal index θ for the full state space and each field. Persistence, the mean time spent near a state, is 1/θ months.</figcaption>
-    </figure>
-    <p>The thermal field has the lowest extremal index in every dataset, corresponding to residence times of two to five months, whereas the overturning and the freshwater transport renew their state almost every month. Predictability of the system beyond a few months is therefore most likely to rest on temperature rather than on the overturning.</p>
-
-    <h3>A low-dimensional system</h3>
-    <figure>
-      <img src="images/attractor/locdim-fig2.jpg" width="1600" height="827" loading="lazy" alt="Ten panels of probability density functions of the local dimension, mostly between 5 and 30. The temperature curve is the narrowest and lowest in every panel, and the overturning curve broadens in the high-resolution simulations.">
-      <figcaption><b>Local dimension.</b> Distributions of the local dimension d for the full state space and each field, in the reanalyses and the low- and high-resolution forced simulations.</figcaption>
-    </figure>
-    <p>Although the state space is built from about 10,000 variables, its local dimension is of order 10: basin-scale dynamical constraints tie together the variability at different latitudes and depths. Temperature is always the simplest field, plausibly because air–sea heat exchange imprints on it the large spatial scales of the atmosphere. The overturning becomes more complex at higher resolution, as more of the ocean's small-scale dynamics is resolved.</p>
-
-    <h3>What the fields tell about one another</h3>
-    <figure>
-      <img src="images/attractor/information-fig4.jpg" width="1600" height="808" loading="lazy" alt="Three dot-plot panels. The first shows marginal entropies, with the overturning entropy rising strongly from low to high resolution in the models. The second and third show adjusted mutual information, largest between overturning and freshwater transport and decreasing from low to high resolution in all three model families.">
-      <figcaption><b>Entropy and shared information.</b> (a) Marginal entropy of each field. (b) Adjusted mutual information between pairs of fields. (c) Between each field and the other two combined. Open circles: low resolution; filled circles: high resolution.</figcaption>
-    </figure>
-    <p>The overturning shares far more information with the freshwater transport than with temperature, in every dataset. Both temperature and salinity are carried by the same circulation, but temperature anomalies are continuously damped by air–sea heat exchange, while salinity anomalies keep the imprint of the transport. At high resolution, the share of the overturning's information held by the freshwater transport falls by a factor of two to four in all three model families: in eddy-rich models the overturning is less constrained by the freshwater it carries.</p>
-
-    <h3>Does coupling change the picture?</h3>
-    <figure>
-      <img src="images/attractor/coupled-subpolar-fig5.jpg" width="887" height="845" loading="lazy" alt="A time series of freshwater transport at 58°N, positive and highly variable in E3SM LR and negative in E3SM HR and MPAS HR, with vertical profiles and maps of surface salinity and temperature showing a colder and fresher subpolar North Atlantic in E3SM LR.">
-      <figcaption><b>The subpolar North Atlantic in E3SM.</b> (a) Overturning freshwater transport at 58°N and (b) its vertical profile, for E3SM and MPAS. (c–h) Surface salinity and temperature in E3SM LR and HR and their difference.</figcaption>
-    </figure>
-    <p>The coupled E3SM simulations keep the thermal organization of the attractor, the hierarchy of persistence and the decrease of the overturning–freshwater dependence with resolution. They differ in which field changes most: in E3SM the largest gain in entropy with resolution is in the freshwater transport rather than the overturning. Much of the contrast comes from the low-resolution run, whose subpolar North Atlantic is much colder and fresher, with a positive freshwater transport at 58°N, opposite in sign to the high-resolution run. This cold and fresh bias is known in low-resolution E3SM and in other coarse models.</p>
-    <figure>
-      <img src="images/attractor/coupled-information-fig7.jpg" width="1600" height="810" loading="lazy" alt="Three dot-plot panels comparing forced MPAS and coupled E3SM at low and high resolution, for 1980–2005 and for the full record. Freshwater transport entropy increases most from low to high resolution in E3SM.">
-      <figcaption><b>Forced and coupled.</b> Entropy and adjusted mutual information for forced MPAS and coupled E3SM, over the common period 1980–2005 and over the full record.</figcaption>
-    </figure>
-
-    <h3>Main findings</h3>
-    <ul class="findings">
-      <li><b>The system is low-dimensional.</b> About ten effective degrees of freedom describe a state space built from about 10,000 variables.</li>
-      <li><b>Temperature carries its slow evolution and its memory.</b> Temperature-based indices track this slow evolution but carry less information on the overturning than the freshwater transport does.</li>
-      <li><b>Resolution loosens the link between overturning and freshwater transport.</b> This is relevant to the open question of whether the salt-advection feedback, which underlies the possibility of an AMOC collapse in simple models, remains effective in eddy-rich models.</li>
-      <li><b>Mean-state biases reshape the dynamics.</b> In the coupled simulations, a cold and fresh subpolar bias sets the low-resolution run apart in every diagnostic.</li>
-    </ul>
-
-    <h3>Why it matters</h3>
-    <p>Models and reanalyses differ not only in how strong their AMOC is, but in how overturning, freshwater transport and temperature are organized relative to one another. Evaluating models on this organization, rather than on AMOC strength alone, and treating temperature-based proxies with care, can help judge which simulations represent the processes that matter for AMOC stability.</p>
-    <p class="note-p">This work is supported by the U.S. Department of Energy through the ImPACTS SciDAC project, in collaboration with Los Alamos National Laboratory.</p>
-  </article>
-</section>
 <section class="page" id="page-research-teleconnections" aria-label="Tropical forcing of the North Atlantic–European climate">
   <a class="back" href="#research">← All research</a>
   <div class="page-head">
@@ -633,7 +555,7 @@ footer a{color:var(--mut)}
 </footer>
 <script>
 (function(){
-  var pages=['home','research','publications','cv','teaching','contact','research-amoc','research-attractor','research-teleconnections'];
+  var pages=['home','research','publications','cv','teaching','contact','research-amoc','research-teleconnections'];
   var eqs={home:'ẋ = σ(y − x)',research:'ψ = sin(πx̃) sin(πy)',publications:'R(i,j) = ‖xᵢ − xⱼ‖',contact:'dS/dt = F − |q|S',cv:'x(t), t ∈ [M.Sc., Ph.D.]',teaching:'∂ₜ(knowledge) > 0'};
   var links=[].slice.call(document.querySelectorAll('.top nav a'));
   function show(fromClick){
