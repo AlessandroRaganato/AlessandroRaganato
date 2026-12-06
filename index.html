@@ -180,6 +180,9 @@ h1.display i,h1.display em{color:var(--y)}
 .findings{padding-left:1.2em}
 .findings li{margin-bottom:10px}
 .note-p{font-family:var(--mono);font-size:.72rem;color:var(--mut)}
+.refs{list-style:none;margin:0 0 28px;padding:0;display:flex;flex-direction:column;gap:12px;font-size:.95rem;color:var(--mut)}
+.refs li{padding-left:2em;text-indent:-2em}
+.refs i{color:var(--txt)}
 .projects .project{display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px;padding:30px 0;border-top:1px solid var(--rule)}
 .projects .side{font-family:var(--mono);font-size:.74rem;color:var(--mut);min-width:0}
 .projects .side strong{display:block;color:var(--txt)}
@@ -301,7 +304,7 @@ footer a{color:var(--mut)}
       <h1 class="display">Three <i>circulations</i> I follow</h1>
       <article class="card">
         <span class="tag">AMOC · dynamical systems</span>
-        <h3><a href="#research/attractor">Where the memory of the AMOC system lives</a></h3>
+        <h3><a href="#research/attractor">A Dynamical Systems Perspective on AMOC Across Reanalyses and Models</a></h3>
         <p>Overturning, freshwater transport and temperature joined into one state space across reanalyses, forced and coupled models. Temperature carries the memory, and resolution loosens the link between overturning and freshwater transport.</p>
         <p class="note">Working paper · AGU Annual Meeting 2026, poster GC11I-0830</p>
         <a class="more" href="#research/attractor">Read more about this project →</a>
@@ -461,17 +464,17 @@ footer a{color:var(--mut)}
     <p class="note-p">This work is supported by the U.S. Department of Energy through the ImPACTS SciDAC project, in collaboration with Los Alamos National Laboratory.</p>
   </article>
 </section>
-<section class="page" id="page-research-attractor" aria-label="Where the memory of the AMOC system lives">
+<section class="page" id="page-research-attractor" aria-label="A Dynamical Systems Perspective on AMOC Across Reanalyses and Models">
   <a class="back" href="#research">← All research</a>
   <div class="page-head">
-    <h2>Where the memory of the AMOC system lives</h2>
+    <h2>A Dynamical Systems Perspective on AMOC Across Reanalyses and Models</h2>
     <p>Work in progress</p>
   </div>
   <article class="detail">
     <p class="ref">Structure of the AMOC Attractor Across Reanalyses and Ocean Models. Working paper, in preparation. Presented at the AGU Annual Meeting 2026, San Francisco (poster GC11I-0830).</p>
 
     <h3>The question</h3>
-    <p>The AMOC is usually tracked through a few numbers, such as the strength of the overturning at 26.5°N or the freshwater it carries across 34°S. In <a href="#research/amoc">our previous work</a> we found that these indices, and the relationships between them, disagree markedly across reanalyses and models. Part of the reason may lie in the indices themselves: they collapse fields that evolve together into a single number per time step.</p>
+    <p>The AMOC is usually tracked through a few numbers, such as the strength of the overturning at 26.5°N or the freshwater it carries across 34°S. In <a href="#research/amoc">our previous work</a> we found that these indices, and the relationships between them, disagree markedly across reanalyses and models.</p>
     <p>Here we treat the overturning, the freshwater transport it carries and the thermal structure in which it operates as one dynamical system. We ask which of the three carries its memory, how complex the system is, how much the fields tell about one another, and how all of this changes with model resolution and with an interactive atmosphere.</p>
 
     <h3>Approach</h3>
@@ -493,7 +496,7 @@ footer a{color:var(--mut)}
       <img src="images/attractor/attractors-fig1.jpg" width="1600" height="1260" loading="lazy" alt="Twelve three-dimensional scatter plots of the leading principal components for SODA, MPAS LR and MPAS HR. In each row the full state space and the temperature projection are ordered by color from early to late years, while the overturning and freshwater projections form clouds with mixed colors.">
       <figcaption><b>Attractors in a common basis.</b> Leading three principal components of the full state space (SP) and of the Ψ, F<sub>ov</sub> and ⟨Θ⟩ projections for SODA and the low- and high-resolution MPAS simulations. Colors show time.</figcaption>
     </figure>
-    <p>In nearly every dataset the slow displacement of the attractor follows the thermal field, while the overturning forms a cloud with no temporal order. This does not mean the strength of the overturning has not changed, but that such changes are small compared with its month-to-month variability. The slow evolution of the system is carried by its thermal structure, and that thermal evolution is what temperature-based indices primarily capture.</p>
+    <p>In nearly every dataset the slow displacement of the attractor follows the thermal field, while the overturning forms a cloud with no temporal order. This does not mean the strength of the overturning has not changed, but that such changes are small compared with its month-to-month variability. The slow evolution of the system is carried by its thermal structure.</p>
 
     <h3>Temperature is the memory of the system</h3>
     <figure>
@@ -535,8 +538,17 @@ footer a{color:var(--mut)}
       <li><b>Mean-state biases reshape the dynamics.</b> In the coupled simulations, a cold and fresh subpolar bias sets the low-resolution run apart in every diagnostic.</li>
     </ul>
 
-    <h3>Why it matters</h3>
-    <p>Models and reanalyses differ not only in how strong their AMOC is, but in how overturning, freshwater transport and temperature are organized relative to one another. Evaluating models on this organization, rather than on AMOC strength alone, and treating temperature-based proxies with care, can help judge which simulations represent the processes that matter for AMOC stability.</p>
+    <h3>References</h3>
+    <ul class="refs">
+      <li>Falasca, F., &amp; Bracco, A. (2022). Exploring the tropical Pacific manifold in models and observations. <i>Physical Review X</i>, 12(2), 021054. <a href="https://doi.org/10.1103/PhysRevX.12.021054" target="_blank" rel="noopener">DOI</a></li>
+      <li>Faranda, D., Messori, G., &amp; Yiou, P. (2017). Dynamical proxies of North Atlantic predictability and extremes. <i>Scientific Reports</i>, 7(1), 41278. <a href="https://doi.org/10.1038/srep41278" target="_blank" rel="noopener">DOI</a></li>
+      <li>Freitas, A. C. M., Freitas, J. M., &amp; Todd, M. (2010). Hitting time statistics and extreme value theory. <i>Probability Theory and Related Fields</i>, 147(3), 675–710. <a href="https://doi.org/10.1007/s00440-009-0221-y" target="_blank" rel="noopener">DOI</a></li>
+      <li>Hirschi, J. J.-M., Barnier, B., Böning, C., Biastoch, A., Blaker, A. T., Coward, A., et al. (2020). The Atlantic meridional overturning circulation in high-resolution models. <i>Journal of Geophysical Research: Oceans</i>, 125(4), e2019JC015522. <a href="https://doi.org/10.1029/2019JC015522" target="_blank" rel="noopener">DOI</a></li>
+      <li>Kozachenko, L. F., &amp; Leonenko, N. N. (1987). Sample estimate of the entropy of a random vector. <i>Problemy Peredachi Informatsii</i>, 23(2), 9–16.</li>
+      <li>Kraskov, A., Stögbauer, H., &amp; Grassberger, P. (2004). Estimating mutual information. <i>Physical Review E</i>, 69(6), 066138. <a href="https://doi.org/10.1103/PhysRevE.69.066138" target="_blank" rel="noopener">DOI</a></li>
+      <li>Lucarini, V., Faranda, D., Freitas, J. M. M., Holland, M., Kuna, T., Nicol, M., et al. (2016). <i>Extremes and recurrence in dynamical systems</i>. John Wiley &amp; Sons. <a href="https://doi.org/10.1002/9781118632321" target="_blank" rel="noopener">DOI</a></li>
+    </ul>
+
     <p class="note-p">This work is supported by the U.S. Department of Energy through the ImPACTS SciDAC project, in collaboration with Los Alamos National Laboratory.</p>
   </article>
 </section>
